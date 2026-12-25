@@ -13,11 +13,17 @@ window.ATPL={subjects:[],items:new Map(),
   else if(k==='@')l.fig=v;else({'?':l.why,'=':l.from,'-':l.terms,x:l.x,'!':l.keep})[k].push(v)}},
  // Matière écrite d'un bloc, exercice et leçon ensemble. « # id | chapitre | question » ouvre un exercice, « # id » seul une leçon.
  // + bonne réponse · ~ leurre | pourquoi il est faux · e explication courte · les autres lettres comme dans lesson().
- bloc(s,txt){let q=null,rows=[],les=[];for(const row of txt.split('\n')){const k=row[0],v=row.slice(2).trim();if(!v)continue;
-  if(k==='#'){const[id,ch,t]=v.split(' | ');les.push('# '+id);q=ch?{id,ch,t,o:[]}:null;if(q)rows.push(q)}
-  else if(k==='+')q.o.unshift(v);else if(k==='~'){const i=v.indexOf(' | ');q.o.push(v.slice(0,i));les.push('x '+v.slice(i+3))}
-  else if(k==='e')q.e=v;else les.push(row)}
-  this.qcm(s,rows.map(r=>[r.id,r.ch,r.t,r.o,r.e]));this.lesson(les.join('\n'))},
+ // v b | question : autre formulation du même exercice (id + b), avec ses réponses ; elle partage la leçon et n'est jamais posée juste après.
+ // & id : la suite ajoute des formulations à un exercice défini ailleurs.
+ bloc(s,txt){let q=null,p=null;const rows=[],les=[],vs=[];for(const row of txt.split('\n')){const k=row[0],v=row.slice(2).trim();if(!v)continue;
+  if(k==='#'){const[id,ch,t]=v.split(' | ');les.push('# '+id);q=p=ch?{id,ch,t,o:[]}:null;if(q)rows.push(q);else p={id}}
+  else if(k==='&'){p={id:v};q=null}
+  else if(k==='v'){const i=v.indexOf(' | ');vs.push(q={id:p.id+v.slice(0,i),n:p.id,t:v.slice(i+3),o:[],x:[]})}
+  else if(k==='+')q.o.unshift(v);else if(k==='~'){const i=v.indexOf(' | ');q.o.push(v.slice(0,i));if(q.n)q.x.push(v.slice(i+3));else les.push('x '+v.slice(i+3))}
+  else if(k==='e'){if(q.n)q.e=v;else p.e=v}else les.push(row)}
+  this.qcm(s,rows.map(r=>[r.id,r.ch,r.t,r.o,r.e]));this.lesson(les.join('\n'));
+  for(const r of vs){const b=this.items.get(r.n),l=this.lessons.get(r.n);if(!b||!l)throw Error('formulation sans exercice '+r.id);
+   this.qcm(b.s,[[r.id,b.ch,r.t,r.o,r.e||(b.type==='qcm'?b.make().ex:l.keep[0])]]);this.items.get(r.id).n=r.n;this.lessons.set(r.id,{...l,x:r.x})}},
  gen(s,id,ch,type,name,make){this.add({id,s,ch,type,name,make})}
 };
 // Aides des générateurs. fr(x,k) : nombre à la française avec k décimales.

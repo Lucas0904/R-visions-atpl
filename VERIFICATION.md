@@ -31,6 +31,12 @@ Contrôle fait le 25 décembre 2026 : les règles, seuils et valeurs les plus im
 - Dépôt et retard du plan de vol : [SERA.4001 à 4020](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?page=12)
 - Durée et nombre de questions des 13 examens : [AMC1 ARA.FCL.300(b)](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?page=72)
 
+## 061 Navigation générale
+- Convergence et constante du cône d'une carte de Lambert : [discussion de pilotes, source faible](https://www.pprune.org/professional-pilot-training-includes-ground-studies/99751-convergence-factor.html). Les autres relations de géométrie et de temps ont été recalculées par programme, sans source lue mot pour mot.
+
+## 081 Principes du vol
+- Effet de sol, incidence critique, montée, roulis hollandais et spirale : [FAA PHAK ch. 5](https://www.faa.gov/sites/faa.gov/files/07_phak_ch5_0.pdf)
+
 ## CPL
 - Test : [EASA Flight Examiner Manual 2.3](https://www.easa.europa.eu/en/downloads/132057/en)
 - Prorogation SEP : [EASA FCL.740.A](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?page=24). Médical : [MED.A.045](https://www.easa.europa.eu/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?page=52)
@@ -46,3 +52,5 @@ Ces points viennent de la théorie ATPL usuelle, mais aucune source consultée n
 - 031 : vitesses verticales de certification du train (10 ft/s et 6 ft/s).
 - 032 : 25 % de réduction de poussée, facteurs d'herbe, 3 % à 5 % de vitesse gagnée en croisière LRC.
 - 033 : tolérances de vitesse et d'estimée d'un vol contrôlé, fenêtre de créneau de 5 minutes avant à 10 minutes après, traitement des groupes TEMPO.
+- 081 : phénomènes transsoniques, tabs, décrochage profond et limites de charge, théorie usuelle non relue dans une source publique.
+- 061 : géométrie WGS 84, crépuscules et changement de date, connaissances usuelles non relues dans une source publique.
