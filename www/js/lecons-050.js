@@ -417,10 +417,12 @@ x Une donnée absente s'écrit avec des barres obliques.
 - Étage inférieur, sous 6 500 ft : St, Sc ; Ns, Cu et Cb traversent plusieurs étages
 ! Le lenticulaire ne bouge pas : l'air le traverse, se condense à l'amont et s'évapore à l'aval. Turbulence possible dessous, dans les rotors.
 # gm6
-? Les TEMSI ne montrent que ce qui compte pour le niveau traité. Le symbole CB implique déjà turbulence et givrage au moins modérés, ainsi que grêle : ils ne sont pas répétés.
-- ISOL isolé, OCNL espacé, FRQ peu ou pas séparé, EMBD noyé, OBSC masqué
-- trait festonné : zone de nuages ; tirets épais : zone de CAT avec niveaux
-! Les limites verticales sont en FL. XXX remplace une limite située hors de la couche couverte par la carte.
+? Deux familles à reconnaître. Le chevron, comme une bosse sur la route, est la turbulence. La cuvette traversée de traits verticaux est le givrage.
+? Le nombre de traits donne la force. Chevron simple : modérée. Double : forte. Cuvette à deux traits : givrage modéré. À trois traits : fort.
+- CB sur la carte : turbulence, givrage et grêle sont déjà compris, donc ils ne sont pas dessinés en plus.
+- ISOL isolé, OCNL espacé, FRQ peu ou pas séparé, EMBD noyé, OBSC masqué.
+- Trait festonné : zone de nuages. Tirets épais : zone de turbulence en air clair avec ses niveaux.
+! Chevron = turbulence. Cuvette = givrage. Un trait de plus = un degré de plus.
 # gm7
 ? Le plafond est la hauteur de la plus basse couche couvrant plus de la moitié du ciel, sous 20 000 ft. En oktas : BKN (5 à 7) ou OVC (8). FEW et SCT restent sous la moitié.
 = Hauteur en ft = groupe de trois chiffres × 100. BKN014 : 14 × 100 = 1 400 ft au-dessus du terrain.

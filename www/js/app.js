@@ -102,7 +102,7 @@ const short=s=>{const a=s.split('\n');return a.length>1?`<ol class="steps">${a.m
 function lesson(c){const l=ATPL.lessons.get(c.id);if(!l)return'';const ps=a=>a.map(x=>`<p>${md(x)}</p>`).join(''),it=ATPL.items.get(c.id);
  const src=c.src||(it.type==='qcm'?it.make().o:null),mine=c.o&&typeof c.a==='number'?c.o[c.a]:null;
  const wr=src?src.slice(1).map((o,i)=>[o,l.x[i]]).filter(w=>w[1]).sort((a,b)=>(b[0]===mine)-(a[0]===mine)):[];
- return`<div class="lesson">${l.why.length?`<h4>Pourquoi</h4>${ps(l.why)}`:''}${l.fig&&ATPL.sch[l.fig]?`<div class="sch">${ATPL.sch[l.fig]()}</div>`:''}${l.from.length?`<h4>D'où ça vient</h4>${ps(l.from)}`:''}${l.terms.length?`<ul class="terms">${l.terms.map(x=>`<li>${md(x)}</li>`).join('')}</ul>`:''}${wr.length?`<h4>Pourquoi pas les autres</h4><ul class="wrong">${wr.map(([o,w])=>`<li><b>${md(o)}</b>${o===mine?' <small>ta réponse</small>':''}<br>${md(w)}</li>`).join('')}</ul>`:''}${l.keep.length?`<h4>À retenir</h4>${ps(l.keep)}`:''}</div>`}
+ return`<div class="lesson">${l.why.length?`<h4>Pourquoi</h4>${ps(l.why)}`:''}${l.fig&&ATPL.sch[l.fig]?`<div class="sch">${ATPL.sch[l.fig](c)}</div>`:''}${l.from.length?`<h4>D'où ça vient</h4>${ps(l.from)}`:''}${l.terms.length?`<ul class="terms">${l.terms.map(x=>`<li>${md(x)}</li>`).join('')}</ul>`:''}${wr.length?`<h4>Pourquoi pas les autres</h4><ul class="wrong">${wr.map(([o,w])=>`<li><b>${md(o)}</b>${o===mine?' <small>ta réponse</small>':''}<br>${md(w)}</li>`).join('')}</ul>`:''}${l.keep.length?`<h4>À retenir</h4>${ps(l.keep)}`:''}</div>`}
 const refer=it=>it.s==='cpl'?`Test CPL, ${esc(sub('cpl').ch[it.ch])}.`:`Matière ${it.s}, chapitre ${it.ch} du programme.`;
 const feedback=c=>`<div id="fb" class="${c.g?'good':'bad'}"><h3>${c.g===2?'Juste':c.good?'Juste, avec l\'explication sous les yeux':'À revoir'}</h3>${short(c.ex)}${lesson(c)}<p class="meta">${refer(ATPL.items.get(c.id))} Prochain rappel ${when(c.next)}.</p>
  <div class="row foot"><button class="pri" data-a="next" id="next">${last()?'Voir le bilan':'Suivant'}</button><button class="txt" data-a="report" data-v="${c.id}">Signaler une erreur</button></div></div>`;
@@ -174,7 +174,13 @@ document.addEventListener('click',e=>{const h=e.target.closest('.live .hot');if(
  if(['sub','type','ord','n'].includes(a)){ls.set('cfg',cfg);const y=scrollY;render();scrollTo(0,y);main.querySelector(`[data-a="${a}"][data-v="${b.dataset.v}"]`)?.focus({preventScroll:true})}else if(a==='exs'||a==='exn')render()});
 document.addEventListener('keydown',e=>{
  // Flèches : question précédente ou suivante, sauf pendant la saisie d'un nombre ou d'un texte.
- if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey&&!$('#rep').open&&!e.target.value&&(view==='quiz'||view==='exam'&&ex&&!ex.end)){e.preventDefault();return move(e.key==='ArrowLeft'?-1:1)}
+ if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey&&!$('#rep').open&&(e.target.id==='num'||!e.target.value)&&(view==='quiz'||view==='exam'&&ex&&!ex.end)){e.preventDefault();return move(e.key==='ArrowLeft'?-1:1)}
+ // Réponse chiffrée : on tape sans toucher le champ. Une fois le premier caractère écrit, le champ prend le relais s'il obtient le focus.
+ const nb=$('#num'),plain=!e.metaKey&&!e.ctrlKey&&!e.altKey&&!$('#rep').open&&!/INPUT|TEXTAREA/.test(e.target.tagName);
+ if(nb&&plain&&(/^[0-9.,−-]$/.test(e.key)||e.key==='Backspace')){e.preventDefault();if(e.key==='Backspace')nb.value=nb.value.slice(0,-1);else if(/[−-]/.test(e.key)){if(!nb.value)nb.value='-'}else nb.value+=e.key;nb.focus({preventScroll:true});return}
+ // Entrée : valider le nombre, puis passer à la question suivante.
+ if(e.key==='Enter'&&plain&&!e.repeat&&!e.target.closest?.('button,a,summary,.hot')){if(nb&&nb.value){e.preventDefault();return $('#nf').requestSubmit()}
+  if(view==='quiz'&&cur()?.done&&!flash||view==='exam'&&ex&&!ex.end&&ex.qs[ex.i].a!=null){e.preventDefault();return move(1)}}
  // A, B, C, D : choisir une réponse, en séance comme en examen.
  const li='abcd'.indexOf(e.key.toLowerCase());
  if(e.key.length===1&&li>=0&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.repeat&&!$('#rep').open&&!/INPUT|TEXTAREA/.test(e.target.tagName)){const c=view==='quiz'?cur():view==='exam'&&ex&&!ex.end?ex.qs[ex.i]:null;
