@@ -37,6 +37,16 @@ Contrôle fait le 25 décembre 2026 : les règles, seuils et valeurs les plus im
 ## 081 Principes du vol
 - Effet de sol, incidence critique, montée, roulis hollandais et spirale : [FAA PHAK ch. 5](https://www.faa.gov/sites/faa.gov/files/07_phak_ch5_0.pdf)
 
+## 010 Droit aérien
+- Priorités, règles VMC, VFR spécial, hauteurs, signaux lumineux : [SERA.3210](https://regulatorylibrary.caa.co.uk/923-2012/Content/Regs/00850_SERA3210_Right-of-way.htm), [SERA.5001](https://regulatorylibrary.caa.co.uk/923-2012/Content/Regs/01250_SERA5001_VMC_visibility_and_distance_from_cloud_minima.htm), [SERA.5005](https://regulatorylibrary.caa.co.uk/923-2012/Content/Regs/01280_SERA5005_Visual_flight_rules.htm), [signaux](https://regulatorylibrary.caa.co.uk/923-2012/Content/Regs/03820_3._SIGNALS_FOR_AERODROME_TRAFFIC.htm)
+- Panne radio (20 minutes, code 7601), écarts de vitesse et d'estimée, en vigueur au 1er mai 2025 : [règlement (UE) 2024/404](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202400404). L'application varie selon les pays : [OPSGROUP](https://ops.group/blog/europe-updates-lost-comms-and-emergency-descent-rules/)
+- Interception : [AIP Albanie ENR 1.12](https://www.albcontrol.al/al/aip/14-MAY-2026-A/2026-05-14-AIRAC/html/eAIP/LA-ENR-1.12-en-GB.html). Attente : [cours OACI PANS-OPS](https://www2023.icao.int/WACAF/African-FPP/Documents/2021/PANS-OPS%20FPDTC/05-pcca4_holding_aug21.pdf)
+
+## 070 Procédures opérationnelles
+- Sillage : [SKYbrary](https://skybrary.aero/articles/mitigation-wake-turbulence-hazard), [Wikipedia](https://en.wikipedia.org/wiki/Wake_turbulence_category). Océan : [FAA AIP ENR 7.3](https://www.faa.gov/Air_traffic/publications/atpubs/aip_html/part2_enr_section_7.3.html), [NAT Doc 007](https://icao.int/EURNAT/EUR%20and%20NAT%20Documents/NAT%20Documents/NAT%20Documents/NAT%20Doc%20007/NAT%20Doc%20007%20Ed%20V.2024-1_Amd_4_eff%2021MAR2024.pdf)
+- Temps de vol et repos : [EASA ORO.FTL](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?page=33). Équipements : [CAT.IDE.A, version de 2015](https://legislation.gov.uk/cy/eur/2012/965/annex/IV/division/subpart+d/2015-10-01)
+- Faible visibilité : [EASA, manuel AWO](https://www.easa.europa.eu/community/system/files/2024-03/AWO%20implementation%20manual%20V1.3%20dated%2007.03.2024.pdf). Seuil ETOPS : [V1 Prep, source d'étude](https://v1prep.com/library/etops-and-extended-diversion-time-operations.html)
+
 ## CPL
 - Test : [EASA Flight Examiner Manual 2.3](https://www.easa.europa.eu/en/downloads/132057/en)
 - Prorogation SEP : [EASA FCL.740.A](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?page=24). Médical : [MED.A.045](https://www.easa.europa.eu/document-library/easy-access-rules/online-publications/easy-access-rules-aircrew-regulation-eu-no?page=52)
@@ -51,6 +61,8 @@ Ces points viennent de la théorie ATPL usuelle, mais aucune source consultée n
 - CPL : facteurs ×1,2 et ×1,3 sur herbe, calages individuels du PAPI, seuils d'oxygène NCO, et les conseils de technique de pilotage, à valider avec ton instructeur.
 - 031 : vitesses verticales de certification du train (10 ft/s et 6 ft/s).
 - 032 : 25 % de réduction de poussée, facteurs d'herbe, 3 % à 5 % de vitesse gagnée en croisière LRC.
-- 033 : tolérances de vitesse et d'estimée d'un vol contrôlé, fenêtre de créneau de 5 minutes avant à 10 minutes après, traitement des groupes TEMPO.
+- 033 : fenêtre de créneau de 5 minutes avant à 10 minutes après, traitement des groupes TEMPO.
 - 081 : phénomènes transsoniques, tabs, décrochage profond et limites de charge, théorie usuelle non relue dans une source publique.
 - 061 : géométrie WGS 84, crépuscules et changement de date, connaissances usuelles non relues dans une source publique.
+- 010 : conventions, contenu des annexes, conditions de licence FCL, marges d'obstacles et vitesses de circuit, code d'aérodrome, balisage, zone à signaux, phases d'alerte, délais AIRAC et SNOWTAM, définitions de l'Annexe 13, théorie usuelle non relue dans le texte officiel.
+- 070 : MEL, intervalles de réparation, temps de conscience utile, dégivrage, codes d'état de piste, incendie, procédures antibruit, marchandises dangereuses, décalage SLOP, théorie usuelle non relue dans le texte officiel. Les quantités d'équipement viennent d'une version de 2015.

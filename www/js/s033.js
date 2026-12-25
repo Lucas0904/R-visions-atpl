@@ -222,13 +222,14 @@ e L'aérodrome doit se trouver dans un cercle de rayon égal à 20 % de la dista
 ? Le centre du cercle est sur la route, à 25 % de la distance totale avant la destination, ou à 20 % plus 50 NM si c'est plus loin. Un aérodrome placé là permet de se poser si la contingence a disparu.
 ! 3 % + aérodrome dans le cercle. Cette variante doit être prévue par l'exploitant.
 # fc03 | 05 | On a controlled flight, ATC must be informed when the average TAS or Mach number differs from the flight plan by at least:
-+ 5% of TAS or Mach 0.02
-~ 10% of TAS or Mach 0.05 | À 480 kt, 10 % font 48 kt : l'estimée glisserait de 6 minutes par heure.
-~ 1% of TAS or Mach 0.005 | Un tel seuil serait franchi en permanence par de simples variations de température.
-~ 20 kt or Mach 0.10 | Mach 0,10 est un écart énorme pour un avion de ligne.
++ 10 kt TAS or Mach 0.02
+~ 50 kt TAS or Mach 0.05 | À 480 kt, 50 kt d'écart font glisser l'estimée de 6 minutes par heure.
+~ 2 kt TAS or Mach 0.005 | Un tel seuil serait franchi en permanence par de simples variations de température.
+~ 30 kt TAS or Mach 0.10 | Mach 0,10 est un écart énorme pour un avion de ligne.
 e La clairance fixe la trajectoire. Vitesse et estimées servent à la séparation.
 ? Sans radar, le contrôleur sépare des avions sur des estimées. Une erreur de quelques minutes peut supprimer toute la séparation longitudinale.
-! Vitesse 5 % ou Mach 0,02. Pour l'estimée, 2 ou 3 minutes selon l'espace : vérifie la valeur de la région.
+- L'ancienne règle parlait de 5 % de la vitesse vraie et de 3 minutes. Certaines banques de questions la citent encore.
+! Depuis le 1er mai 2025 dans SERA : 10 kt ou Mach 0,02. Estimée : plus de 2 minutes d'écart.
 # fc04 | 02 | Which altitude gives obstacle clearance and guarantees navigation signal coverage along a route?
 + MEA
 ~ MOCA | Elle garantit la marge d'obstacles, mais le signal seulement près de l'aide.
