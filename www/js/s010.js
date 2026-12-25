@@ -2,12 +2,7 @@
 ATPL.subject('010','Droit aérien','Air law',60,44,{
 '01':'Conventions et OACI','02':'Avion et licences','05':'Règles de l\'air','06':'Procédures aux instruments','07':'Services et espaces aériens','08':'Information aéronautique','09':'Aérodromes','11':'Recherche et sauvetage, sûreté','13':'Accidents'});
 {
-const{ri,pick,shuf}=ATPL.h,{T:t0,L:l0,badge}=ATPL.fig,I='#1d1a16',B='#1c5fc4',R='#c0251b',V='#2a7a3b',Y='#e8b90c',G=(...a)=>ATPL.gen('010',...a),p3=x=>String(((Math.round(x)-1)%360+360)%360+1).padStart(3,'0');
-const T=(x,y,s,o={})=>t0(x,y,s,{f:I,s:12,...o}),L=(a,b,c=I,w=2,x='')=>l0(a,b,c,w,x);
-const S=(h,b,l,w=400)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${l}" style="max-width:560px"><rect width="${w}" height="${h}" rx="12" fill="#f6f1e4"/>${b}</svg>`;
-const A=(a,b,c=I,w=3)=>{const g=Math.atan2(b[1]-a[1],b[0]-a[0]),h=d=>[(b[0]-10*Math.cos(g+d)).toFixed(1),(b[1]-10*Math.sin(g+d)).toFixed(1)];return L(a,b,c,w)+`<path d="M${b}L${h(.45)}L${h(-.45)}Z" fill="${c}"/>`};
-const av=(x,y,h,c=B,s=1)=>`<g transform="translate(${x} ${y}) rotate(${h}) scale(${s})"><path d="M0-20C3-20 4-14 4-8L22 6V11L4 5L3 16L9 21V24L0 21L-9 24V21L-3 16L-4 5L-22 11V6L-4-8C-4-14-3-20 0-20Z" fill="${c}"/></g>`;
-const gal=(l,ok)=>`<div class="gal">${l.map(([s,n])=>`<figure class="${ok&&n.startsWith(ok)?'on':''}">${s}<figcaption>${n}</figcaption></figure>`).join('')}</div>`;
+const{ri,pick,shuf}=ATPL.h,{I,B,R,V,Y,T,L,S,A,av,gal,badge}=ATPL.kit,G=(...a)=>ATPL.gen('010',...a),p3=x=>String(((Math.round(x)-1)%360+360)%360+1).padStart(3,'0');
 // Signaux lumineux de la tour
 const LUM={sg:['Steady green','#1f9d45',0],sr:['Steady red','#d3281c',0],fg:['Green flashes','#1f9d45',1],fr:['Red flashes','#d3281c',1],fw:['White flashes','#fffdf2',1]};
 const SENS={sg:['Cleared to land','Cleared for take-off'],sr:['Give way to other aircraft and continue circling','Stop'],fg:['Return for landing','Cleared to taxi'],fr:['Aerodrome unsafe, do not land','Taxi clear of the landing area in use'],fw:['Land at this aerodrome and proceed to the apron','Return to the starting point on the aerodrome']};

@@ -76,3 +76,15 @@ hf(letters){return svg(380,230,`<rect width="380" height="230" rx="12" fill="#17
  ${letters?`<path d="M44 178H126" stroke="#7ee08a" stroke-width="5"/>${L([134,178],[306,178],'#ff8d5c',5)}${L([44,224],[306,224],'#ffd84a',4)}`+badge('A',88,160)+badge('B',222,160)+badge('C',190,208)+badge('D',232,82):''}`,'HF propagation')}
 };
 }
+// Boîte à dessins commune aux matières récentes : fond crème, encre foncée.
+{const{T:t0,L:l0,badge}=ATPL.fig,I='#1d1a16',n1=x=>x.toFixed(1);
+const T=(x,y,s,o={})=>t0(x,y,s,{f:I,s:12,...o}),L=(a,b,c=I,w=2,x='')=>l0(a,b,c,w,x);
+ATPL.kit={I,B:'#1c5fc4',R:'#c0251b',V:'#2a7a3b',Y:'#e8b90c',M:'#8a5526',T,L,badge,
+S:(h,b,l,w=400)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${l}" style="max-width:560px"><rect width="${w}" height="${h}" rx="12" fill="#f6f1e4"/>${b}</svg>`,
+A:(a,b,c=I,w=3)=>{const g=Math.atan2(b[1]-a[1],b[0]-a[0]),h=d=>[n1(b[0]-10*Math.cos(g+d)),n1(b[1]-10*Math.sin(g+d))];return L(a,b,c,w)+`<path d="M${b}L${h(.45)}L${h(-.45)}Z" fill="${c}"/>`},
+av:(x,y,h,c='#1c5fc4',s=1)=>`<g transform="translate(${x} ${y}) rotate(${h}) scale(${s})"><path d="M0-20C3-20 4-14 4-8L22 6V11L4 5L3 16L9 21V24L0 21L-9 24V21L-3 16L-4 5L-22 11V6L-4-8C-4-14-3-20 0-20Z" fill="${c}"/></g>`,
+gal:(l,ok)=>`<div class="gal">${l.map(([s,n])=>`<figure class="${ok&&n.startsWith(ok)?'on':''}">${s}<figcaption>${n}</figcaption></figure>`).join('')}</div>`,
+tab:(h,l)=>`<table class="tb"><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${l.map(r=>'<tr>'+r.map(x=>`<td>${x}</td>`).join('')+'</tr>').join('')}</table>`,
+pa:(d,c=I,w=3,f='none')=>`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}"/>`,
+ci:(x,y,r,f='none',c=I,w=2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${c}" stroke-width="${w}"/>`,
+re:(x,y,w,h,f='#fff',c=I,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${c}" stroke-width="2"/>`}}

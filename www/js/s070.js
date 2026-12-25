@@ -2,12 +2,7 @@
 ATPL.subject('070','Procédures opérationnelles','Operational procedures',75,42,{
 '01':'Exploitation et documents','02':'Équipements de sécurité','03':'Atlantique Nord et ETOPS','04':'Turbulence de sillage et cisaillement','05':'Givre, foudre et pistes contaminées','06':'Feu, fumée et urgences','07':'Bruit et environnement','08':'Marchandises dangereuses et sûreté','09':'Faible visibilité','10':'Temps de vol'});
 {
-const{ri,pick,shuf,n,fr}=ATPL.h,{T:t0,L:l0,badge}=ATPL.fig,I='#1d1a16',B='#1c5fc4',R='#c0251b',V='#2a7a3b',Y='#e8b90c',M='#8a5526',G=(...a)=>ATPL.gen('070',...a);
-const T=(x,y,s,o={})=>t0(x,y,s,{f:I,s:12,...o}),L=(a,b,c=I,w=2,x='')=>l0(a,b,c,w,x);
-const S=(h,b,l,w=400)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${l}" style="max-width:560px"><rect width="${w}" height="${h}" rx="12" fill="#f6f1e4"/>${b}</svg>`;
-const A=(a,b,c=I,w=3)=>{const g=Math.atan2(b[1]-a[1],b[0]-a[0]),h=d=>[(b[0]-10*Math.cos(g+d)).toFixed(1),(b[1]-10*Math.sin(g+d)).toFixed(1)];return L(a,b,c,w)+`<path d="M${b}L${h(.45)}L${h(-.45)}Z" fill="${c}"/>`};
-const av=(x,y,h,c=B,s=1)=>`<g transform="translate(${x} ${y}) rotate(${h}) scale(${s})"><path d="M0-20C3-20 4-14 4-8L22 6V11L4 5L3 16L9 21V24L0 21L-9 24V21L-3 16L-4 5L-22 11V6L-4-8C-4-14-3-20 0-20Z" fill="${c}"/></g>`;
-const gal=(l,ok)=>`<div class="gal">${l.map(([s,n])=>`<figure class="${ok&&n.startsWith(ok)?'on':''}">${s}<figcaption>${n}</figcaption></figure>`).join('')}</div>`;
+const{ri,pick,shuf,n,fr}=ATPL.h,{I,B,R,V,Y,M,T,L,S,A,av,gal,badge}=ATPL.kit,G=(...a)=>ATPL.gen('070',...a);
 // Sillage
 const TA={J:1.35,H:1.1,M:.8,L:.5},NM={J:'SUPER',H:'HEAVY',M:'MEDIUM',L:'LIGHT'},DEP={JH:2,JM:3,JL:3,HM:2,HL:2,ML:2},RAD={JH:5,JM:7,JL:8,HH:4,HM:5,HL:6,ML:5};
 const suite=(a,b)=>S(130,`<path d="M250 58q-20-14-40 0t-40 0t-40 0M250 72q-20-14-40 0t-40 0t-40 0" fill="none" stroke="#7a8b94" stroke-width="2"/>${av(300,64,90,B,TA[a])}${av(80,64,90,V,TA[b])}${T(300,116,NM[a],{b:1})}${T(80,116,NM[b],{b:1})}`,'Leading and following aircraft');

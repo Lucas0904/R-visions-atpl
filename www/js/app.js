@@ -5,7 +5,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const md=s=>esc(s).replace(/(\d) (?=\d{3}(?!\d)|°|%|(?:kt|ft|NM|hPa|km|kg|min|MHz|GHz|kHz|[mshKLV])(?![\wÀ-ÿ]))/g,'$1\u00a0').replace(/\[\[(.+?)\|(.+?)\]\]/g,'<span class="frac"><span>$1</span><span>$2</span></span>');
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem('atpl.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('atpl.'+k,JSON.stringify(v))}catch{}}};
-const S=ATPL.subjects,items=[...ATPL.items.values()],sub=id=>S.find(s=>s.id===id);
+const S=[...ATPL.subjects].sort((a,b)=>a.id<b.id?-1:1),items=[...ATPL.items.values()],sub=id=>S.find(s=>s.id===id);
 const TYPES={img:'Imagés',qcm:'QCM',calc:'Calculs'};
 const ORD={mix:'Mélange conseillé',due:'À rafraîchir',neu:'Jamais vues',rnd:'Au hasard'};
 
@@ -126,7 +126,7 @@ function prog(){const err=items.filter(i=>P[i.id]&&!P[i.id].k),seen=items.filter
  <p class="key"><i class="ok"></i>Solide <i class="due"></i>À rafraîchir <i class="neu"></i>Jamais vu</p>
  <div class="subs">${S.map(s=>{const its=items.filter(i=>i.s===s.id),g=cnt(its);return`<article><h2>${s.track==='cpl'?'':s.id+' '}${s.fr}</h2><p class="big3"><b>${g.ok}</b> solide${g.ok>1?'s':''} <b>${g.due}</b> à rafraîchir <b>${g.neu}</b> jamais vu${g.neu>1?'s':''}</p>${bar(g)}<ul>${Object.entries(s.ch).sort().map(([c,l])=>{const x=its.filter(i=>i.ch===c);return x.length?`<li><button data-a="chap" data-v="${s.id}|${c}"><span>${esc(l)}</span>${bar(cnt(x))}<span class="go">Réviser</span></button></li>`:''}).join('')}</ul></article>`}).join('')}</div>
  ${PWA.standalone?backup():''}
- <p class="meta">Le programme ATPL compte 13 matières. ${S.filter(s=>s.track==='atpl').length} sont disponibles, les autres seront ajoutées. Sources et points non confirmés : <a href="https://github.com/${PWA.repo}/blob/main/VERIFICATION.md" target="_blank" rel="noopener">vérification du contenu</a>. Un exercice est solide quand ta dernière réponse était juste et que tu as de bonnes chances de t'en souvenir encore.</p></section>`}
+ <p class="meta">Les 13 matières du programme ATPL sont là. Sources et points non confirmés : <a href="https://github.com/${PWA.repo}/blob/main/VERIFICATION.md" target="_blank" rel="noopener">vérification du contenu</a>. Un exercice est solide quand ta dernière réponse était juste et que tu as de bonnes chances de t'en souvenir encore.</p></section>`}
 /* ---- Questions marquées ---- */
 let fSub=[];
 const marks=()=>flagged().filter(i=>!fSub.length||fSub.includes(i.s));

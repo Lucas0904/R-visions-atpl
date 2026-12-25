@@ -2,7 +2,7 @@
 
 Appli de révision ATPL(A) et CPL(A), installable sur iPhone et iPad et utilisable hors ligne. Questions en anglais, explications en français.
 
-- **Contenu** : instruments (022), météorologie (050), radionavigation (062) et un parcours CPL (oral et vol de test).
+- **Contenu** : les 13 matières de l'ATPL(A) et un parcours CPL (oral et vol de test). Plusieurs notions existent en deux à quatre formulations.
 - **Exercices** : imagés, QCM et calculs. Les exercices imagés et les calculs sont générés à chaque passage.
 - **Mémoire** : répétition espacée, sans objectif quotidien.
 - **Examen blanc** chronométré, au rythme du vrai examen.
@@ -22,9 +22,10 @@ Puis ouvrir http://localhost:8080. Il n'y a ni dépendance ni étape de compilat
 | Dossier | Contenu |
 | --- | --- |
 | `www/` | L'appli complète, à héberger telle quelle |
-| `www/js/q*.js`, `www/js/cpl.js` | Questions |
+| `www/js/s*.js` | Une matière par fichier : questions, exercices, leçons et dessins (format décrit dans `core.js`) |
+| `www/js/q*.js`, `www/js/cpl.js` | Questions des premières matières et du CPL |
 | `www/js/lecons-*.js` | Leçon détaillée de chaque exercice (format décrit dans `core.js`) |
-| `www/js/schemas.js` | Schémas des leçons |
+| `www/js/schemas.js`, `www/js/illustrations.js` | Schémas des leçons |
 | `www/js/generators.js` | Exercices imagés et calculs ATPL |
 | `www/js/figs.js` | Dessins des instruments, cartes et symboles |
 | `www/js/app.js` | Séances, répétition espacée, progrès, examen |

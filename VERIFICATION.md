@@ -42,6 +42,17 @@ Contrôle fait le 25 décembre 2026 : les règles, seuils et valeurs les plus im
 - Panne radio (20 minutes, code 7601), écarts de vitesse et d'estimée, en vigueur au 1er mai 2025 : [règlement (UE) 2024/404](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202400404). L'application varie selon les pays : [OPSGROUP](https://ops.group/blog/europe-updates-lost-comms-and-emergency-descent-rules/)
 - Interception : [AIP Albanie ENR 1.12](https://www.albcontrol.al/al/aip/14-MAY-2026-A/2026-05-14-AIRAC/html/eAIP/LA-ENR-1.12-en-GB.html). Attente : [cours OACI PANS-OPS](https://www2023.icao.int/WACAF/African-FPP/Documents/2021/PANS-OPS%20FPDTC/05-pcca4_holding_aug21.pdf)
 
+## 021 Cellule et systèmes
+- Température de fusion des carburéacteurs, chaînes hydrauliques, pompage et circuits d'air : théorie usuelle. Les documents techniques de la FAA recherchés n'ont pas pu être ouverts.
+
+## 040 Facteurs humains
+- Types d'hypoxie, monoxyde de carbone, hyperventilation, attente après plongée : [FAA PHAK, chapitre aéromédical, transcription](https://sequoiap.github.io/piloting/content/phak/aeromedical.html)
+- Creux circadien et repos : [EASA ORO.FTL](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?page=33)
+
+## 090 Communications
+- Nombres, prononciation : [SERA.14035](https://regulatorylibrary.caa.co.uk/923-2012/Content/Regs/03380_SERA14035_Transmission_of_numbers_in_radiotelephony.htm), [SERA.14040](https://regulatorylibrary.caa.co.uk/923-2012/Content/Regs/03410_SERA14040_Pronunciation_of_numbers.htm)
+- Indicatifs, priorités, lisibilité, détresse, émission en aveugle : [règlement (UE) 2016/1185](https://legislation.gov.uk/eur/2016/1185/annexes/2016-07-20/data.xht). Collationnement : [SERA.8015](https://legislation.gov.uk/eur/2012/923/annex/section/8/division/SERA.8015)
+
 ## 070 Procédures opérationnelles
 - Sillage : [SKYbrary](https://skybrary.aero/articles/mitigation-wake-turbulence-hazard), [Wikipedia](https://en.wikipedia.org/wiki/Wake_turbulence_category). Océan : [FAA AIP ENR 7.3](https://www.faa.gov/Air_traffic/publications/atpubs/aip_html/part2_enr_section_7.3.html), [NAT Doc 007](https://icao.int/EURNAT/EUR%20and%20NAT%20Documents/NAT%20Documents/NAT%20Documents/NAT%20Doc%20007/NAT%20Doc%20007%20Ed%20V.2024-1_Amd_4_eff%2021MAR2024.pdf)
 - Temps de vol et repos : [EASA ORO.FTL](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations?page=33). Équipements : [CAT.IDE.A, version de 2015](https://legislation.gov.uk/cy/eur/2012/965/annex/IV/division/subpart+d/2015-10-01)
@@ -66,3 +77,6 @@ Ces points viennent de la théorie ATPL usuelle, mais aucune source consultée n
 - 061 : géométrie WGS 84, crépuscules et changement de date, connaissances usuelles non relues dans une source publique.
 - 010 : conventions, contenu des annexes, conditions de licence FCL, marges d'obstacles et vitesses de circuit, code d'aérodrome, balisage, zone à signaux, phases d'alerte, délais AIRAC et SNOWTAM, définitions de l'Annexe 13, théorie usuelle non relue dans le texte officiel.
 - 070 : MEL, intervalles de réparation, temps de conscience utile, dégivrage, codes d'état de piste, incendie, procédures antibruit, marchandises dangereuses, décalage SLOP, théorie usuelle non relue dans le texte officiel. Les quantités d'équipement viennent d'une version de 2015.
+- 021 : l'ensemble de la matière, théorie usuelle non relue dans une source officielle. Les valeurs changent d'un avion à l'autre : ton manuel de vol fait foi.
+- 040 : temps de conscience utile, illusions, adaptation à la nuit, sommeil, mémoire, modèles d'erreur, délais après don de sang ou anesthésie, règle d'alcoolémie.
+- 090 : délai de 10 secondes entre deux appels, CPDLC, SELCAL, VOLMET.
