@@ -58,7 +58,7 @@ x La statique de secours ne remplace pas une pression totale absente.
 x Une rotation anticipée risque le décrochage ou l'effet de sol prolongé.
 ! Annonces types : « puissance établie, paramètres verts, badin actif ». Briefe la réponse : badin inactif, j'arrête. En l'air : assiette et puissance connues, puis réchauffage pitot.
 # c09
-? L'aile décroche à un angle critique, environ 15 à 18°, quelle que soit la vitesse ou l'assiette. Diminuer l'incidence recolle l'écoulement tout de suite, la puissance ne le fait pas toujours.
+? L'aile décroche à un angle critique, environ 15 à 20° selon le profil, quelle que soit la vitesse ou l'assiette. Diminuer l'incidence recolle l'écoulement tout de suite, la puissance ne le fait pas toujours.
 ? Avec une hélice puissante, la mise de gaz immédiate crée lacet et cabrage, qui peuvent aggraver le décrochage. Les ailerons braqués augmentent l'incidence de l'aile basse et favorisent la vrille.
 x La puissance vient ensuite, pour limiter la perte d'altitude.
 x Les ailerons ne servent qu'après retour de l'écoulement ; le palonnier empêche le lacet.

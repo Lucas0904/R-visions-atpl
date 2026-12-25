@@ -95,7 +95,7 @@ x Le Mach est un rapport de pressions, sans température.
 # i12
 ? Le champ terrestre plonge vers le sol dans l'hémisphère nord. Pour rester presque horizontal, l'aimant du compas a son centre de gravité un peu décalé du côté de l'équateur.
 ? En virage, la force centrifuge et l'inclinaison agissent sur ce décalage et font tourner la rose. En passant par le nord, elle tourne dans le même sens que l'avion : le compas prend du retard. Tu dois sortir avant qu'il affiche le cap voulu.
-= Ordre de grandeur souvent utilisé : retard proche de la latitude au passage du nord, nul au passage de l'est et de l'ouest. Vers 030° et à nos latitudes, un écart d'une vingtaine de degrés est cohérent.
+= Règle de la FAA pour une sortie au nord : 15° + la moitié de la latitude, soit 37° à 45° de latitude. L'écart diminue en s'éloignant du nord et s'annule vers l'est et l'ouest. À 030°, il reste une vingtaine à une trentaine de degrés : 010° est la seule proposition cohérente.
 x Au cap compas 030°, l'avion a déjà dépassé 030° à cause du retard.
 x Attendre 050° aggrave l'erreur. C'est la correction qu'on ferait en passant par le sud.
 x Même erreur, encore plus grande.
@@ -201,7 +201,7 @@ x Le directeur de vol sert justement quand tu pilotes à la main.
 ! Suis les barres, et compare toujours avec les données brutes : une barre centrée ne prouve pas que le bon mode est actif. Lis le FMA.
 # i24
 ? Un système fail-operational a assez d'éléments en double ou en triple pour perdre une partie et continuer. Sous l'alert height, l'atterrissage est proche : terminer automatiquement est plus sûr qu'une reprise en main soudaine.
-? L'alert height est une hauteur propre à l'avion, souvent de 100 à 200 ft. Au-dessus, on se pose la question d'arrêter ou de changer de minima. En dessous, on continue sauf alarme indiquant la perte de l'atterrissage automatique.
+? L'alert height est une hauteur radiosonde propre à l'avion : au moins 100 ft et normalement pas plus de 300 ft selon la CS-AWO, souvent 100 ou 200 ft. Au-dessus, on se pose la question d'arrêter ou de changer de minima. En dessous, on continue sauf alarme indiquant la perte de l'atterrissage automatique.
 x La remise de gaz n'est pas obligatoire, puisque le système restant suffit.
 x Cette réponse décrit un système fail-passive : pas d'écart, mais le pilote doit reprendre.
 x Les autres fonctions continuent aussi, c'est le principe de la redondance.
@@ -240,7 +240,7 @@ x C'est le mode 2, « Terrain, terrain ».
 ! Ordre logique d'un vol : je descends trop, le sol monte, je m'enfonce au départ, je suis mal configuré, je suis sous le plan.
 # i29
 ? Le radioaltimètre du GPWS regarde vers le bas. Face à une falaise, il ne voit le danger qu'au dernier moment. Le TAWS connaît la position de l'avion et compare sa trajectoire future à une carte du relief.
-? L'alerte arrive donc environ une minute avant l'impact prévu, contre quelques secondes parfois avec le GPWS seul.
+? La « caution » arrive typiquement 40 à 60 s avant le conflit et le « warning » environ 30 s avant, contre quelques secondes parfois avec le GPWS seul.
 x Le radar météo ne sert pas à cette fonction. Il est réglé pour les gouttes d'eau.
 x Aucun radioaltimètre ne vise l'avant.
 x Le TAWS est entièrement à bord, sans radar au sol.
@@ -350,7 +350,7 @@ x L'échange se fait avec le contrôle, pas entre avions.
 ! VNO : Normal Operating. VNE : Never Exceed. Les arcs sont en IAS.
 # ic5
 ? Le champ terrestre a une part horizontale, qui oriente l'aimant, et une part verticale, qui le fait plonger. À l'équateur magnétique, le champ est horizontal : l'orientation est la plus franche et les erreurs de virage et d'accélération sont presque nulles.
-= H = champ total × cos(inclinaison), et part verticale = champ total × sin(inclinaison). Au-dessous de 6 microteslas de H environ, on considère le compas inutilisable.
+= H = champ total × cos(inclinaison), et part verticale = champ total × sin(inclinaison). Le modèle magnétique mondial distingue deux zones : prudence quand H est entre 2 et 6 microteslas, compas non fiable en dessous de 2.
 ! Près des pôles magnétiques, l'inclinaison approche 90° : le compas ne sait plus où pointer.
 # ic6
 ? L'aimant est équilibré avec un poids décalé vers l'équateur pour compenser l'inclinaison du champ. Ce poids a de l'inertie : quand l'avion accélère vers l'est ou l'ouest, il reste en arrière et fait tourner la rose vers le nord.

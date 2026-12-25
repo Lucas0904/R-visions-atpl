@@ -35,7 +35,7 @@ x HF et terre cumulent les deux inconvénients.
 x À midi, l'absorption par la couche D est maximale.
 x L'été à midi, même raisonnement ; le risque vient alors des orages.
 x La mer améliore l'onde de sol, sauf près de la côte.
-! Reste dans la portée protégée, préfère un NDB puissant et de basse fréquence, prends la moyenne de l'aiguille et recoupe. L'effet de nuit est notable au-delà d'environ 70 NM sur terre.
+! Reste dans la portée protégée, préfère un NDB puissant et de basse fréquence, prends la moyenne de l'aiguille et recoupe. L'effet de nuit est notable au-delà d'environ 60 à 70 NM sur terre et 100 NM sur mer.
 # r06
 @ cote
 ? L'onde est plus rapide sur mer que sur terre. En passant obliquement, le front d'onde pivote et se rapproche de la ligne de côte. Le relèvement paraît décalé et la position tracée est trop proche de la côte.
@@ -133,7 +133,7 @@ x 40 NM dépasse la couverture protégée.
 ! Un signal reçu à 35 NM n'est pas garanti : pas d'armement APP hors couverture sans données de recoupement.
 # r19
 ? L'antenne glide utilise la réflexion sur le sol. Les interférences créent des lobes à des multiples de l'angle nominal, tous au-dessus de lui.
-= Pour 3° : premiers faux plans vers 6° (souvent à sens inversé) et 9°. À 9° et 140 kt, la descente dépasserait 2 200 ft/min.
+= Pour 3° : faux plans vers 6°, 9° et 12°. Selon le Dutch Safety Board, le sens est parfois inversé à 6° et toujours à 9°. À 9° et 140 kt, la descente dépasserait 2 200 ft/min.
 x En dessous, le signal 150 Hz ordonne de monter, sans plan parasite.
 x Le back course concerne le localizer.
 x Ils existent sur toute la portée.
@@ -371,7 +371,7 @@ x Cap vers une altitude : leg VA.
 ? L'onde de sol s'atténue vite en HF. L'onde d'espace ne revient qu'à partir de l'angle critique : entre les deux, rien n'est reçu.
 = Zone de silence = distance de saut − portée de l'onde de sol.
 ? Augmenter la fréquence réduit l'onde de sol et allonge la distance de saut : la zone de silence s'agrandit des deux côtés. La nuit, l'ionisation plus faible l'agrandit aussi.
-! Distance de saut : depuis l'émetteur. Zone de silence : depuis la fin de l'onde de sol. Un saut par la couche F couvre au maximum environ 2 200 NM.
+! Distance de saut : depuis l'émetteur. Zone de silence : depuis la fin de l'onde de sol. Un seul saut par la couche F couvre au maximum environ 1 700 à 2 200 NM, selon sa hauteur.
 # gr8
 @ soixante
 ? L'écart entre deux radiaux grandit proportionnellement à la distance. La règle évite la trigonométrie.
