@@ -1,1 +1,45 @@
-# R-visions-atpl
+# Révision ATPL
+
+Appli de révision ATPL(A) et CPL(A), installable sur iPhone et iPad et utilisable hors ligne. Questions en anglais, explications en français.
+
+- **Contenu** : instruments (022), météorologie (050), radionavigation (062) et un parcours CPL (oral et vol de test).
+- **Exercices** : imagés, QCM, calculs et cartes éclair. Les exercices imagés et les calculs sont générés à chaque passage.
+- **Mémoire** : répétition espacée, sans objectif quotidien.
+- **Examen blanc** chronométré, au rythme du vrai examen.
+
+Les questions sont originales et n'ont pas été relues par un instructeur. En cas de doute, le programme officiel, la réglementation en vigueur et le manuel de vol font foi.
+
+## Lancer l'appli
+
+```
+npm start
+```
+
+Puis ouvrir http://localhost:8080. Il n'y a ni dépendance ni étape de compilation.
+
+## Organisation
+
+| Dossier | Contenu |
+| --- | --- |
+| `www/` | L'appli complète, à héberger telle quelle |
+| `www/js/q*.js`, `www/js/cpl.js` | Questions et cartes éclair |
+| `www/js/generators.js` | Exercices imagés et calculs ATPL |
+| `www/js/figs.js` | Dessins des instruments, cartes et symboles |
+| `www/js/app.js` | Séances, répétition espacée, progrès, examen |
+| `tests/` | Vérifications du contenu |
+
+## Modifier le contenu
+
+1. Ajouter une ligne dans le fichier de la matière. La première réponse est la bonne, l'appli les mélange. Une fraction s'écrit `[[numérateur|dénominateur]]`.
+2. Ne jamais changer l'identifiant d'une question existante : la progression y est attachée.
+3. Lancer `npm run sw`, qui met à jour la version hors ligne, puis `npm test`.
+
+## Installer sur iPhone ou iPad
+
+Une fois l'appli hébergée en HTTPS, ouvrir son adresse dans Safari, puis Partager et « Sur l'écran d'accueil ».
+
+La progression est enregistrée sur l'appareil. L'onglet Progrès permet de l'exporter et de l'importer.
+
+## App Store
+
+`www/` peut servir de dossier web à un projet [Capacitor](https://capacitorjs.com/) sans réécrire l'appli. Il faudrait un Mac avec Xcode et un compte développeur Apple.
