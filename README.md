@@ -23,6 +23,8 @@ Puis ouvrir http://localhost:8080. Il n'y a ni dépendance ni étape de compilat
 | --- | --- |
 | `www/` | L'appli complète, à héberger telle quelle |
 | `www/js/q*.js`, `www/js/cpl.js` | Questions et cartes éclair |
+| `www/js/lecons-*.js` | Leçon détaillée de chaque exercice (format décrit dans `core.js`) |
+| `www/js/schemas.js` | Schémas des leçons |
 | `www/js/generators.js` | Exercices imagés et calculs ATPL |
 | `www/js/figs.js` | Dessins des instruments, cartes et symboles |
 | `www/js/app.js` | Séances, répétition espacée, progrès, examen |
