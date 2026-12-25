@@ -335,56 +335,92 @@ x L'échange se fait avec le contrôle, pas entre avions.
 - r : constante de l'air, 287 J/(kg·K)
 - facteur de récupération : part réellement mesurée par la sonde, 1 pour une sonde parfaite
 ! Exemple : SAT −50 °C, soit 223 K, à Mach 0,8. TAT = 223 × 1,128 = 251,5 K, soit −21,5 °C.
+x Le Mach intervient au carré, car l'échauffement vient de l'énergie cinétique, qui dépend de V².
+x Le signe moins refroidirait l'air. Le comprimer sur la sonde le réchauffe.
+x Il manque la multiplication par la température : l'écart serait inférieur à 1 K à tout Mach de croisière.
 # ic2
 ? Le son est une vibration transmise de molécule en molécule. Plus l'air est chaud, plus les molécules vont vite, plus le son se propage vite. La pression n'intervient pas.
 = a = √(γ × r × T). Avec γ = 1,4 et r = 287, a = 20,05 × √T en m/s. On multiplie par 1,944 pour passer en kt : environ 38,95 × √T.
 - T : température statique en kelvins, soit °C + 273
 ! À 15 °C : 38,95 × √288 = 661 kt. À −56,5 °C : 573 kt.
+x Sans la racine, on trouverait plus de 11 000 kt à 288 K.
+x À composition d'air constante, l'effet de la pression et celui de la densité s'annulent. Seule la température reste.
+x 661 kt est déjà la vitesse du son au niveau de la mer en ISA. Il faudrait la multiplier par √ du rapport des températures.
 # ic3
 ? Le blanc couvre la plage d'utilisation des volets. Son bas est VS0, vitesse de décrochage en configuration atterrissage. Son haut est VFE, limite de résistance des volets sortis.
 = Les efforts aérodynamiques varient comme V². À 10 % au-dessus de VFE, ils sont déjà 21 % plus forts que prévu.
 ! VS0 : 0 comme « tout sorti ». Certains avions autorisent un premier cran de volets au-dessus de l'arc blanc : le manuel le précise.
+x C'est l'arc vert, la plage normale en lisse.
+x L'arc blanc commence à la vitesse de décrochage volets sortis, VS0, plus faible que VS1.
+x Sortir les volets jusqu'à VNO les endommagerait. La borne haute est VFE.
 # ic4
 ? Le vert est la plage normale, de VS1 (décrochage en configuration donnée, souvent lisse) à VNO. Dans le jaune, une forte rafale peut dépasser la résistance de la structure : on n'y va qu'en air calme.
 ? Le trait rouge VNE ne se dépasse jamais, à cause du flutter et des charges.
 ! VNO : Normal Operating. VNE : Never Exceed. Les arcs sont en IAS.
+x C'est l'arc blanc, plage d'utilisation des volets.
+x C'est l'arc jaune, réservé à l'air calme.
+x La partie entre VNO et VNE est jaune : une rafale peut y dépasser les charges prévues.
 # ic5
 ? Le champ terrestre a une part horizontale, qui oriente l'aimant, et une part verticale, qui le fait plonger. À l'équateur magnétique, le champ est horizontal : l'orientation est la plus franche et les erreurs de virage et d'accélération sont presque nulles.
 = H = champ total × cos(inclinaison), et part verticale = champ total × sin(inclinaison). Le modèle magnétique mondial distingue deux zones : prudence quand H est entre 2 et 6 microteslas, compas non fiable en dessous de 2.
 ! Près des pôles magnétiques, l'inclinaison approche 90° : le compas ne sait plus où pointer.
+x Le champ y plonge presque à la verticale. La composante horizontale devient trop faible pour orienter la rose.
+x L'inclinaison y est déjà forte, avec des erreurs de virage et d'accélération nettes.
+x Les pôles magnétiques en sont proches à l'échelle de la Terre : le champ horizontal y est faible aussi.
 # ic6
 ? L'aimant est équilibré avec un poids décalé vers l'équateur pour compenser l'inclinaison du champ. Ce poids a de l'inertie : quand l'avion accélère vers l'est ou l'ouest, il reste en arrière et fait tourner la rose vers le nord.
 ? En ralentissant, il part en avant et l'effet s'inverse : l'indication va vers le sud.
 ! Rien aux caps nord et sud, maximum aux caps est et ouest, tout inversé dans l'hémisphère sud.
+x C'est le sens de l'hémisphère sud.
+x Le centre de gravité reste en arrière dans un cas et part en avant dans l'autre : le sens doit s'inverser.
+x C'est l'erreur de virage qui domine au nord et au sud. L'erreur d'accélération est maximale à l'est et à l'ouest.
 # ic7
 @ gyro
 ? Le gyro reste fixe dans l'espace pendant que la Terre tourne. Le cap affiché s'éloigne donc peu à peu du vrai cap.
 = [[360°|24 h]] = 15° par heure pour la rotation complète. On ne garde que la part autour de la verticale du lieu : multiplication par sin(latitude).
 - latitude 0° : 0 ; 30° : 7,5 ; 60° : 13 ; 90° : 15° par heure
 ! Vers l'est, le déplacement de l'avion s'ajoute à la rotation terrestre. Vers l'ouest, il s'en retranche.
+x Avec le cosinus, la dérive serait maximale à l'équateur, alors qu'elle y est nulle.
+x La tangente intervient dans la dérive due au déplacement de l'avion, pas à la rotation de la Terre.
+x Cette valeur n'est vraie qu'aux pôles.
 # ic8
 ? Un rotor qui tourne vite a une grande quantité de rotation, le moment cinétique. Plus elle est grande, plus il est difficile de changer la direction de l'axe : c'est la rigidité.
 = Moment cinétique H = I × Ω. Vitesse de précession = [[couple appliqué|H]].
 - I : moment d'inertie, grand si la masse est loin de l'axe
 - Ω : vitesse de rotation du rotor
 ! Rigidité et précession sont opposées. Un gyro à dépression avec une pompe faible tourne lentement : il devient paresseux et précesse davantage.
+x Ralentir le rotor réduit le moment cinétique, qui dépend autant de la vitesse que de l'inertie.
+x L'inertie augmente avec la distance de la masse à l'axe, au carré. Il faut la placer en périphérie.
+x Une force plus grande augmente la précession. Elle ne rend pas le gyroscope plus rigide.
 # ic9
 ? Le système surveille ses propres erreurs. Après une panne, il se déconnecte proprement, avion compensé, sans embardée. Il lui manque seulement la redondance pour finir l'atterrissage.
 ? L'exploitation exige donc une hauteur de décision : si l'automatisme s'arrête, le pilote voit assez pour atterrir ou remet les gaz.
 ! Passive : elle se retire sans gêner. Operational : elle continue à fonctionner.
+x C'est la définition d'un système fail-operational.
+x Aucune remise de gaz automatique n'est imposée. Le pilote doit reprendre la main.
+x Un système fail-passive évite justement tout écart important de trim ou de trajectoire.
 # ic10
 ? Chaque mode couvre une façon classique de heurter le sol avec un avion en bon état. Tous partent de la hauteur radiosonde, comparée au vario, au rapprochement, à la configuration ou au glide.
 ? Le radioaltimètre est la donnée commune : s'il tombe en panne, le GPWS de base est perdu.
 ! Moyen simple : 1 je tombe, 2 le sol monte, 3 je retombe après décollage, 4 je suis mal configuré, 5 je suis sous le glide.
+x Mode 1 : taux de descente excessif, quel que soit le relief.
+x Mode 3 : perte d'altitude après le décollage ou une remise de gaz.
+x Mode 5 : trajectoire sous le plan de descente ILS.
 # ic11
 ? La TA prépare l'équipage : regarder dehors, se tenir prêt. L'affichage horizontal est peu précis, donc manœuvrer dessus pourrait créer un conflit. La RA est calculée et coordonnée avec l'autre avion.
 ? Les seuils sont en temps avant le croisement, souvent 20 à 48 secondes pour une TA et 15 à 35 pour une RA selon l'altitude.
 ! TA : je regarde. RA : je suis l'ordre vertical tout de suite.
+x Un TA ne demande aucune manœuvre. Et un RA prime sur la clairance : on ne l'attend pas.
+x Le TCAS ne donne que des ordres verticaux. Son relèvement est trop imprécis pour guider un virage.
+x Les deux rôles sont inversés.
 # ic12
 @ froid
 ? L'altimètre suppose une colonne d'air ISA. Si elle est plus froide, elle est plus tassée, et la hauteur réelle est plus petite que la hauteur lue.
 = Épaisseur d'une couche = [[r × T|g]] × ln([[P bas|P haut]]). Elle est proportionnelle à T. 10 K de moins sur 250 à 288 K enlèvent 3,5 à 4 %.
 ! 10 000 ft lus par ISA−20 : 8 % de moins, donc environ 9 200 ft. On applique la correction à la hauteur au-dessus de la station qui donne le QNH.
+x Trop faible : une couche d'air à 250 K s'épaissit de 4 % pour 10 K.
+x Trop fort : il faudrait un écart de 25 °C environ pour atteindre 10 %.
+x Il manque un facteur 10 : 4 % de 1 000 ft font 40 ft.
 # gi1
 ? L'altimètre a trois aiguilles parce qu'une seule ne pourrait pas être à la fois précise et couvrir toute la plage. La longue fait un tour en 1 000 ft, la courte et large en 10 000 ft, la fine à triangle en 100 000 ft.
 ? Lis de la plus lente à la plus rapide : dizaines de milliers, milliers, centaines. Chaque petite graduation vaut 20 ft avec la longue aiguille.

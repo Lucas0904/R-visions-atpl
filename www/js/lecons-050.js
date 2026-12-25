@@ -302,39 +302,63 @@ x Un front stationnaire d'hiver manque d'énergie convective.
 = Premier principe pour une particule sans échange de chaleur : cp × dT = −g × dz. Donc [[dT|dz]] = −[[g|cp]] = −[[9,81|1 005]] = −9,8 °C par km, soit 3 °C par 1 000 ft.
 ? Il est constant parce que g et cp varient très peu dans la troposphère. Il s'applique aussi à la descente d'un air saturé dès que les gouttes sont évaporées.
 ! Avec le point de rosée qui baisse de 0,5 °C par 1 000 ft, l'écart se ferme de 2,5 °C par 1 000 ft : c'est l'origine du calcul de la base des cumulus.
+x C'est l'ordre de grandeur en air saturé, où la condensation rend de la chaleur.
+x C'est le gradient de l'atmosphère standard, une moyenne et non un processus adiabatique.
+x L'unité est fausse : 3 °C pour 1 000 ft font 1 °C pour 100 m.
 # mc2
 @ gradients
 ? La condensation rend environ 2,5 MJ par kg d'eau. Plus l'air est chaud, plus il condense de vapeur par mètre monté, et plus le gradient saturé est faible.
 = SALR ≈ DALR − [[L|cp]] × [[Δq|Δz]]. À +20 °C : environ 1,3 °C par 1 000 ft. À 0 °C : 1,8. À −40 °C : 2,9.
 ! En ATPL, la valeur retenue est 1,8 °C par 1 000 ft ou 0,6 °C par 100 m. Un exercice peut donner une autre valeur : utilise la sienne.
+x C'est la valeur en air sec, sans chaleur latente.
+x 0,6 °C correspond à 100 m, pas à 1 000 ft.
+x Aucune ascension adiabatique ne refroidit plus vite que l'air sec, à 3 °C.
 # mc3
 = 6,5 °C par km × 0,3048 km par 1 000 ft = 1,98 °C par 1 000 ft. Tropopause : [[11 000|0,3048]] = 36 090 ft.
 ? C'est une moyenne mondiale, placée entre le SALR et le DALR. L'atmosphère type est donc conditionnellement instable selon les critères de basses couches.
 ! Avec 2 °C, l'erreur au FL350 est de 0,7 °C, acceptable pour tous les calculs d'écart ISA.
+x Au-dessus de 36 090 ft, la température reste constante à −56,5 °C jusqu'à 65 600 ft.
+x C'est le gradient adiabatique sec.
+x 6,5 °C se rapporte à 1 000 m.
 # mc4
 ? Le découpage part du huitième de ciel. BKN commence à 5 oktas, donc plus de la moitié du ciel : c'est là que la couche devient un plafond.
 - FEW 1 à 2, SCT 3 à 4, BKN 5 à 7, OVC 8
 ? Le plafond réglementaire se limite aux couches sous 20 000 ft. Une visibilité verticale VV joue le même rôle quand le ciel est invisible.
 ! SCT007 n'est pas un plafond, mais gêne la vue des repères. Les stations automatiques estiment les oktas par un télémètre à la verticale, donc avec un biais.
+x SCT commence dès 3 octas, et BKN dès 5.
+x 5 octas appartiennent à BKN. La différence compte : BKN crée un plafond, pas SCT.
+x OVC désigne un ciel couvert, 8 octas, pas un ciel clair.
 # mc5
 @ geo
 ? Le vent est parallèle aux isobares parce que Coriolis, à droite du vent dans le nord, équilibre un gradient dirigé vers la gauche, donc vers la basse.
 ? Au sol, le frottement fait tourner la règle d'environ 30° sur terre : la basse est à gauche et légèrement en avant.
 ! En vol à FL constant : dérive à droite, vers une basse, altitude vraie en baisse. Dérive à gauche : l'inverse. Hémisphère sud : tout s'inverse.
+x C'est la règle de l'hémisphère sud.
+x Au nord, le vent tourne en sens antihoraire autour des basses pressions, qui restent donc à gauche.
+x Le vent souffle à peu près le long des isobares, pas directement vers la dépression.
 # mc6
 ? Même processus, seule la visibilité change. FG sous 1 000 m, BR de 1 000 à 5 000 m avec une humidité d'au moins 95 % environ. HZ désigne la brume sèche, faite de particules.
 ? Avec un spread nul et une visibilité de 1 200 m, le METAR indique BR : une légère baisse suffit à passer en FG.
 ! Descripteurs utiles : MIFG sous 2 m d'épaisseur, BCFG en bancs, PRFG couvrant une partie du terrain, FZFG à température négative.
+x Les seuils réels sont 1 000 m et 5 000 m.
+x Les deux sont des gouttelettes d'eau. La fumée est codée FU.
+x Le code dépend de la visibilité, pas de l'heure.
 # mc7
 ? Structure : intensité ou VC, descripteur, phénomène. FZ surfondu, SH averse, TS orage, puis RA, SN, DZ, GR.
 - FZRA : la goutte gèle à l'impact, givrage sévère probable
 - SHSN : neige d'averse, visibilité qui chute en quelques minutes
 - VCTS : orage entendu ou détecté, mais pas sur le terrain
 ! VC ne prend pas d'intensité. TS seul signifie orage sans précipitation observée au terrain.
+x FZ signifie que la pluie est surfondue et gèle au contact. VC signifie au voisinage.
+x La chasse-neige élevée est BLSN. Un orage sur le terrain est codé TS sans VC.
+x La bruine verglaçante est FZDZ. La cendre volcanique est VA.
 # mc8
 ? Sous la base, l'air sec évapore l'eau. L'évaporation prélève 2,5 MJ par kg et refroidit l'air, qui devient plus dense et accélère vers le bas.
 = Refroidissement ≈ [[L × Δq|cp]]. Évaporer 2 g d'eau par kg d'air le refroidit d'environ 5 °C, ce qui suffit à créer un fort rabattant.
 ! Base haute, spread supérieur à 15 °C au sol et virga : pense microrafale sèche, même sans écho radar marqué.
+x De la pluie gelée en granules se code PL. Elle atteint le sol.
+x C'est un tuba ou un nuage-mur.
+x Une poussière soulevée signale le front de rafales au sol, elle ne tombe pas d'un nuage.
 # mc9
 ? Le seuil de 60 kt vient de l'OMM. Le jet concentre le contraste thermique entre deux masses d'air.
 - Dimensions : 1 000 NM ou plus de long, 100 à 200 NM de large, quelques milliers de pieds à 2 NM d'épaisseur, rapport largeur à épaisseur proche de 100 pour 1
@@ -342,18 +366,30 @@ x Un front stationnaire d'hiver manque d'énergie convective.
 - Subtropical : 200 hPa, 25 à 40° de latitude, plus stable
 - Est tropical : 100 à 150 hPa, en été sur l'Inde et l'Afrique
 ! Position des isotachs serrées, côté froid : c'est là que tu cherches la CAT.
+x Un tel vent est banal en altitude. L'OMM retient 30 m/s, soit environ 60 kt.
+x Beaucoup de courants-jets dépassent 100 kt, mais le seuil est plus bas.
+x Valeur fréquente au cœur d'un jet polaire en hiver, pas dans la définition.
 # mc10
 ? L'instabilité doit exister sur une grande épaisseur, en général jusqu'à −20 °C ou plus froid, pour électriser le nuage. L'humidité fournit la chaleur latente. Le déclencheur porte l'air à son niveau de convection libre.
 ? Orage de masse d'air : chauffage, fin d'après-midi, cellules isolées. Orage frontal : n'importe quelle heure, en ligne, souvent noyé.
 ! Indices rapides : gradient fort, point de rosée au sol supérieur à 15 °C environ, inversion faible facile à percer.
+x En air stable, la particule soulevée redescend : pas de développement vertical.
+x La subsidence bloque la convection, et sans vapeur il n'y a ni nuage ni chaleur latente.
+x Chacun peut aider, mais aucun n'est indispensable : un orage de masse d'air s'en passe.
 # mc11
 ? Les gouttelettes gèlent instantanément et emprisonnent de l'air entre elles : d'où la couleur blanche et la fragilité.
 ? Dépôt qui pousse vers l'avant, sur les bords d'attaque et les sondes. Il déforme le profil et réduit surtout CLmax ; quelques millimètres rugueux suffisent à retirer 30 % de portance maximale.
 ! Conditions : nuage stratiforme, −10 à −20 °C le plus souvent. Mélange avec glace claire : « mixed ice », entre les deux.
+x C'est le givre transparent, qui s'étale avant de geler.
+x C'est la gelée blanche, sans gouttelettes.
+x C'est la pluie verglaçante, la forme la plus dangereuse.
 # mc12
 ? NSC est une information humaine ou prévue : pas de nuage sous 5 000 ft ou la MSA, pas de CB ni TCU, mais CAVOK n'est pas applicable, par exemple à cause de la visibilité.
 ? NCD signale simplement que le télémètre automatique n'a rien vu à la verticale. Une couche voisine ou haute peut exister.
 ! Dans un METAR AUTO, ///// ou ////// indique une donnée manquante. Vérifie avec TAF, satellite et terrains voisins.
+x C'est NSC, une évaluation faite selon l'altitude et le type de nuage.
+x L'absence de changement prévu se code NOSIG.
+x Une donnée absente s'écrit avec des barres obliques.
 # gm1
 ? La station est à une extrémité, la hampe part vers l'origine du vent. En hémisphère nord, les barbules sont dessinées du côté des basses pressions, donc à gauche quand on regarde dans le sens du vent.
 - triangle 50 kt, barbule 10 kt, demi-barbule 5 kt

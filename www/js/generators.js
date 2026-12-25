@@ -1,7 +1,6 @@
 {
 const G=(...a)=>ATPL.gen(...a),F=ATPL.fig,pad=F.pad;
-const ri=(a,b,st=1)=>a+st*Math.floor(Math.random()*((b-a)/st+1)),pick=a=>a[Math.floor(Math.random()*a.length)],shuf=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
-const uniq=a=>[...new Set(a)].slice(0,4),n=x=>String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g,' '),neg=x=>x<0?'−'+Math.abs(x):String(x),sgn=x=>x>0?'+'+x:neg(x);
+const{ri,pick,shuf,uniq,n,neg,sgn}=ATPL.h;
 
 /* ---------- 022 Instruments ---------- */
 G('022','gi1','02','img','Lire un altimètre à trois aiguilles',()=>{const a=ri(2200,18900,100)+pick([0,20,40,60,80]);return{fig:F.altimeter(a),q:'What altitude is indicated?',o:uniq([a,a+1000,a-1000,a+10000>30000?a+500:a+10000]).map(x=>n(x)+' ft'),ex:'Commence par la petite aiguille des 10 000 ft (triangle extérieur), puis celle des 1 000 ft, puis la longue des 100 ft. Ici : '+n(a)+' ft. L\'erreur classique est de 1 000 ou 10 000 ft.'}});

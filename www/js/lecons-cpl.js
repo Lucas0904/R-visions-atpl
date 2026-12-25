@@ -295,87 +295,147 @@ x La rotation est plus facile, donc la course n'augmente pas en règle général
 ? Le briefing transforme une décision urgente en exécution. Trois phases : avant VR, après avec piste restante, après sans piste.
 ? Donne des chiffres du jour : vitesse de plané, hauteur de premier virage autorisé, meilleur champ, vent. Pour 70 kt, 4 s de réaction coûtent déjà 140 m.
 ! Une version de 20 secondes est meilleure qu'un texte récité. Ajoute les actions de l'examinateur : « real emergency, I have control » ou l'inverse selon le briefing.
+x À basse hauteur, le virage mène au décrochage ou à un toucher avant la piste.
+x La vitesse chute en quelques secondes et l'avion décroche.
+x L'assiette doit être réduite tout de suite. La recherche de panne vient après, s'il reste du temps.
 # cc2
 ? Traite les facteurs par menaces : pilote (IMSAFE, expérience récente), avion (technique, performances), environnement (météo, NOTAM, terrain), pressions extérieures.
 ? Conclusion attendue : GO, NO GO ou GO sous condition, avec le chiffre qui te ferait changer d'avis.
 ! Exemple : « GO. Plafond prévu 2 500 ft, mon minimum 2 000. Point de décision à 25 NM. Déroutement LFxx, carburant à l'arrivée 1 h 10. »
+x Un pilote fatigué, une zone active ou une piste trop courte suffisent à interdire le vol.
+x L'arrivée et la route comptent autant, avec leur évolution.
+x L'avis aide, mais la décision et sa justification appartiennent au commandant de bord.
 # cc3
 ? Lis le TAF à l'heure d'arrivée, ±1 h, puis applique le groupe le plus défavorable. TEMPO et PROB indiquent un risque, BECMG un changement établi à la fin de la période.
 ? Fais le lien avec la situation : front, masse d'air, évolution diurne. L'examinateur vérifie que tu comprends l'origine de la prévision.
 ! Convertis les heures UTC, les bases AAL en AMSL et le vent vrai en magnétique avant de les comparer à ta route et à ta piste.
+x Une moyenne cache le pire moment, celui qui te mettra en difficulté.
+x Rien ne permet de parier sur le meilleur cas.
+x Ce sont les conditions à ton passage qui comptent. Le METAR décrit déjà le présent.
 # cc4
 ? Trois minutes sur une branche de 30 min représentent 10 %. L'écart de vitesse sol correspondant est aussi de l'ordre de 10 %, donc ajuste après le premier repère.
 = Facteur = [[temps réel|temps prévu]]. 11 min au lieu de 10 : multiplie les temps suivants par 1,1. 20 min prévues deviennent 22.
 ! Annonce la correction à l'examinateur et à l'ATC. Deux repères espacés de 10 min au moins donnent une GS fiable ; plus court, l'erreur de lecture domine.
+x Plus strict que la tolérance donnée par le manuel de l'examinateur.
+x Trop large pour ce test.
+x À 100 kt, cela ferait presque 17 NM d'erreur.
 # cc5
 ? Un déroutement est une nouvelle navigation simplifiée. Donne d'abord cap et temps, puis carburant, altitude et espace aérien.
 = Temps = [[60 × distance|GS]]. Carburant = [[temps × débit|60]]. Cap = route ± dérive, avec dérive max = [[60 × vent|TAS]].
 ! Altitude sûre : relief ou obstacle le plus haut dans la zone + 1 000 ft. Pars d'un repère reconnaissable, relève l'heure et annonce une ETA révisable.
+x Sans temps ni carburant, tu ne peux pas prouver que le déroutement est possible.
+x Il manque le cap, le temps et l'altitude de sécurité.
+x Ces données servent à l'arrivée, après avoir choisi une route et vérifié le carburant.
 # cc6
 ? MAYDAY : danger grave et imminent, assistance immédiate. PAN PAN : urgence sans danger immédiat. Le mot initial répété trois fois impose le silence radio aux autres.
 ? Ordre de priorité : piloter, naviguer, communiquer. Si tu n'as que dix secondes : indicatif, problème, position, intention.
 ! Mets 7700 en l'absence de code attribué, ou selon l'ATC. Une détresse terminée s'annule sur la même fréquence.
+x Rien de cela n'aide le contrôleur à te trouver ou à te laisser la place.
+x La détresse ne se demande pas, elle se déclare.
+x Le code 7700 se passe sur le transpondeur. Le message sert à dire ce qui arrive et ce que tu fais.
 # cc7
 ? La vitesse de plané donne la distance maximale en air calme. En vent de face, augmente-la d'environ un tiers à la moitié du vent. Hélice en moulinet : finesse réduite.
 = Temps disponible = [[hauteur|vario]]. 3 000 ft à 700 ft/min : 4,3 min. Distance ≈ [[hauteur × finesse|6 076]].
 ? Choix du champ : vent, taille, pente, surface, obstacles, accès. Rejoins un point clé à environ 1 000 ft par le travers du seuil.
 ! Panne de carburant : pompe, réservoir, mélange, réchauffage, magnétos. Une cause trouvée est utile seulement si l'approche reste assurée.
+x Pendant l'appel, tu perds vitesse et hauteur. Piloter vient d'abord.
+x À 500 ft, il ne reste plus qu'un seul terrain, souvent mauvais.
+x Les volets sortis trop tôt enlèvent la finesse qui te permet de choisir.
 # cc8
 ? L'odeur d'isolant brûlé annonce un arc ou une surcharge. Couper le master supprime presque toute l'énergie, mais aussi radio, volets et instruments électriques.
 ? Fumée persistante après coupure : la cause est probablement ailleurs, ou un matériau brûle déjà. Extincteur, puis ventilation, selon la liste.
 ! Avant de couper en VMC, retiens ce que tu perds. Un disjoncteur ne se réarme pas en vol, sauf si le manuel le demande. Moteur à magnétos : il continue.
+x Chaque remise sous tension peut relancer le feu.
+x L'aération peut attiser le feu si la liste ne la demande pas, et le vol doit s'arrêter au plus tôt.
+x Le chauffage prend l'air autour de l'échappement et n'évacue pas la fumée.
 # cc9
 @ vmca
 = VMCA ∝ √([[(T + D) × y|l]]). T : puissance maximale, basse altitude, air froid. D : hélice en moulinet. l : centrage arrière.
 ? Autre facteur : sans inclinaison vers le moteur vivant, aucune composante du poids n'aide la dérive. Masse faible : cette composante est plus petite, donc VMCA plus élevée.
 ! Conditions de certification à citer : moteur critique en moulinet, puissance maximale, volets au décollage, train rentré, CG arrière, 5° d'inclinaison maximum, 150 lb d'effort de palonnier.
+x Ces trois éléments réduisent le lacet ou augmentent le bras de levier de la dérive : VMCA baisse.
+x Seule la poussée va dans le mauvais sens. Le CG avant et l'hélice en drapeau aident.
+x L'altitude réduit la poussée, et l'inclinaison vers le moteur vivant abaisse aussi VMCA.
 # cc10
 ? Le nez part vers le moteur en panne. Le pied qui pousse est du côté vivant, l'autre jambe est au repos : elle désigne le moteur mort.
 ? Fermer sa manette ne change rien si le moteur est vraiment arrêté. Si le lacet apparaît, c'est le mauvais.
 ! Pression d'huile, EGT, débit et régime confirment, mais MAP et régime peuvent sembler normaux grâce au régulateur et au moulinet. Aucune action irréversible sans vérification croisée.
+x Le pied inactif est du côté du moteur en panne. Et fermer vite le mauvais moteur supprime toute la poussée.
+x Sur un moteur atmosphérique arrêté en rotation, la pression d'admission peut sembler normale.
+x Elle tourne presque toujours en moulinet, comme l'autre.
 # cc11
 ? FCL.045 demande licence, qualifications et certificat médical valides pendant l'exercice des privilèges, plus un document d'identité avec photo.
 ? Pour le test : carnet de vol, attestation de formation, recommandation de l'ATO, résultats théoriques, dossier administratif demandé par l'autorité.
 ! Contrôle les dates la veille : médical, SEP ou MEP, langue, IR. Apporte des originaux et vérifie la liste de l'autorité et de l'examinateur.
+x Il manque le certificat médical et la pièce d'identité avec photo. Le carnet se présente sur demande de l'autorité.
+x Sans certificat médical valide, les privilèges ne peuvent pas être exercés.
+x La licence elle-même est exigée, avec ses qualifications.
 # cc12
 ? Chaque document répond à une question : qui possède l'avion (immatriculation), est-il conforme au type (CDN), est-il maintenu apte (ARC), que puis-je en faire (manuel de vol).
 ? Le CDN est en général sans limite de durée, tant que l'avion reste conforme. L'ARC dure un an. Un CRS clôt l'entretien et le compte rendu matériel montre les défauts reportés.
 ! Exercice d'oral : trouver la prochaine visite, les heures restantes, la masse à vide, la date de pesée et la limite de défauts avec dates.
+x Il prouve l'immatriculation et le propriétaire, pas l'état de l'avion.
+x Il est délivré sans date de fin. C'est le certificat d'examen qui montre qu'il reste valable, en général pour un an.
+x Il décrit les limites et les performances de l'avion.
 # cc13
 ? SEP : prorogation par contrôle dans les 3 mois avant l'échéance, ou par expérience pendant les 12 derniers mois : 12 h de vol dont 6 h commandant, 12 décollages et atterrissages, et formation d'au moins 1 h avec instructeur.
 ? MEP : contrôle de compétences dans les 3 mois, plus 10 étapes, ou une étape avec l'examinateur.
 ! Après échéance, c'est un renouvellement : évaluation par ATO ou DTO selon le cas, formation si besoin, puis contrôle. Le calcul par expérience n'est plus possible.
+x Les deux durées sont inversées. Le bimoteur, plus exigeant en panne, demande un contrôle annuel.
+x Vrai pour le MEP seulement.
+x Vrai pour le SEP seulement.
 # cc14
 = Volume = [[minutes × débit|60]]. À 36 L/h : 18 L pour 30 min, 27 L pour 45 min.
 ? Un vol local de jour en restant en vue du terrain peut demander seulement 10 min selon les AMC NCO. La réserve finale reste une réserve : elle ne se planifie pas comme utilisable.
 ! Si l'estimation montre un atterrissage sous la réserve finale : MAYDAY MAYDAY MAYDAY FUEL. Avant cela, « MINIMUM FUEL » indique qu'aucun retard supplémentaire n'est acceptable.
+x 10 minutes ne s'appliquent qu'à un vol de jour qui reste en vue de l'aérodrome de départ.
+x Plus que le minimum réglementaire. Rien ne t'interdit de prendre cette marge.
+x La règle distingue le jour et la nuit, car les options d'atterrissage sont plus rares la nuit.
 # cc15
 ? L'oxygène reste à 21 %, mais sa pression partielle baisse avec la pression totale. Dans les poumons, il faut retirer vapeur d'eau et CO₂.
 = PAO₂ ≈ 0,21 × (P − 47) − [[40|0,8]]. Au sol : 100 mmHg. À 10 000 ft (523 mmHg) : environ 60 mmHg avec l'hyperventilation réflexe.
 - 47 : vapeur d'eau à 37 °C ; 40 : CO₂ alvéolaire, qui baisse avec l'altitude ; 0,8 : quotient respiratoire
 ! Vision nocturne affectée dès 5 000 ft environ. Un fumeur part avec quelques milliers de pieds de handicap. Le premier symptôme est la perte de jugement, donc tu ne la vois pas.
+x Entre 10 000 et 13 000 ft, une période de 30 minutes est admise.
+x Le temps de conscience utile y est déjà réduit à 20 ou 30 minutes.
+x Au-dessus de 13 000 ft, l'oxygène est nécessaire sans délai.
 # cc16
 = sin(pente) = [[T − D|poids]] : VX maximise l'excédent de force. RC = [[(T − D) × V|poids]] : VY maximise l'excédent de puissance.
 ? Avec une hélice, la traction baisse quand V augmente : VX est donc plus faible que VY. En altitude, VX en CAS augmente, VY diminue, et elles se rejoignent au plafond absolu.
 ! Utilise VX seulement jusqu'au franchissement : refroidissement faible et marge de décrochage réduite. Le vent change la pente sol, pas VY.
+x C'est l'inverse. VX sert à franchir un obstacle, VY à gagner de l'altitude au plus vite.
+x Ces vitesses concernent le plané et l'attente. Elles sont proches, mais ne définissent pas VX et VY.
+x Ces notions sont VMCA et VSSE, propres au bimoteur.
 # cc17
 = Vs ∝ √m : +10 % de masse, +5 % de Vs. Distance de décollage ∝ m² : +21 %. Taux de montée ∝ [[excédent de puissance|m]] : baisse souvent de 15 à 20 %.
 ? La structure est certifiée pour une masse donnée. Une même rafale produit moins de facteur de charge sur un avion lourd, mais les efforts sur le train et les longerons sont plus grands.
 ! Conséquence légale : hors manuel de vol, l'avion n'est plus conforme à son CDN. Vérifie aussi la masse à l'atterrissage et la masse maximale sans carburant.
+x L'accélération est plus faible et la vitesse à atteindre plus forte : la distance augmente.
+x La vitesse de décrochage croît avec la racine de la masse.
+x Le centrage et la masse sont deux limites indépendantes.
 # cc18
 ? Raconte le trajet de la goutte : réservoir, crépine, sélecteur, filtre, pompe mécanique ou électrique, injecteur ou carburateur. À chaque étape : panne, indice, action.
 ? Aile haute : gravité possible. Aile basse : pompe mécanique et pompe électrique. Mise à l'air bouchée : dépression, réservoir qui se déforme, panne malgré le carburant.
 = Masse = volume × densité, avec 0,72 kg/L pour l'AVGAS.
 ! Purge avant le premier vol et après chaque plein : eau au fond, couleur bleue pour 100LL. Connais le carburant inutilisable par cœur.
+x Le carburant inutilisable ne peut pas alimenter le moteur dans toutes les attitudes. Le compter fausse l'autonomie.
+x C'est une donnée de maintenance.
+x Aucune décision de vol n'en dépend.
 # cc19
 ? Six sections : 1 départ, 2 maniabilité, 3 route, 4 approche et atterrissage, 5 situations anormales et urgences, 6 asymétrique et items propres à la classe. La section 6 peut être intégrée aux autres.
 ? Le contrôle de l'avion, la liste de vérification, l'écoute radio et la gestion des menaces sont évalués dans toutes les sections.
 ! Prépare le vol comme un vol commercial : masse, performances, carburant, documents, briefing passagers. Demande à l'examinateur la destination, la masse de l'équipage et ses rôles avant de calculer.
+x Section 2 : maniabilité, comme les virages serrés, le vol lent et les décrochages.
+x Section 4 : approche et atterrissage.
+x Section 5 : procédures anormales et d'urgence, communes à tous les avions.
 # cc20
 ? À grande vitesse, l'eau n'a pas le temps de quitter l'empreinte. La pression dynamique du film égale la pression du pneu et le soulève.
 = Portance hydrodynamique ½ × ρ × V² × CL = P. Donc V = √([[2 × P|ρ × CL]]). Avec l'eau (1 000 kg/m³) et CL ≈ 0,7, on obtient V ≈ 9 × √P en kt, P en PSI.
 - la masse de l'avion n'intervient pas : elle change la surface de contact, pas la pression
 ! Pneu qui ne tourne pas, au toucher : 7,7 × √P. À 36 PSI, 46 kt au lieu de 54. Atterris ferme, dans la zone, avec aérofreins et freinage progressif. Trois types : dynamique, visqueux, caoutchouc régénéré.
+x Sans la racine, un pneu à 36 PSI donnerait 324 kt au lieu de 54.
+x 34 est le coefficient quand la pression est en bars.
+x 1,23 appartient à la formule de portée VHF.
 # cg1
 ? Compare chaque valeur à sa consigne et non à la précédente. En croisière : ±100 ft, ±10°, ±10 kt. Une seule valeur hors tolérance suffit à répondre non.
 ? Le balayage part de l'assiette, puis une valeur, puis retour à l'assiette. La bande d'altitude montre aussi la tendance : un écart de 80 ft qui augmente est plus urgent qu'un écart de 90 ft qui diminue.

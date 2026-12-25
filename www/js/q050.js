@@ -42,17 +42,17 @@ ATPL.qcm('050',[
 ['m39','10','The 500 hPa chart corresponds approximately to:',['FL180','FL100','FL300','FL390'],'Repères : 850 hPa pour FL50, 700 pour FL100, 500 pour FL180, 300 pour FL300, 250 pour FL340, 200 pour FL390.'],
 ['m40','06','A squall line is most often found:',['ahead of an active cold front','behind a warm front','in the centre of an anticyclone','along a stationary front in winter'],'C\'est une ligne de Cb organisée, souvent jusqu\'à une centaine de NM ou plus en avant du front froid, avec rafales et grêle.']
 ]);
-ATPL.cards('050',[
-['mc1','03','DALR','3 °C per 1 000 ft (1 °C per 100 m)','Constant, pour l\'air non saturé.'],
-['mc2','03','SALR (low levels, mid-latitudes)','About 1.8 °C per 1 000 ft (0.6 °C per 100 m)','Il augmente et tend vers le DALR quand il fait très froid.'],
-['mc3','01','ISA lapse rate','1.98 °C per 1 000 ft up to 36 090 ft','On utilise 2 °C par 1 000 ft en calcul rapide.'],
-['mc4','10','FEW, SCT, BKN, OVC','1–2, 3–4, 5–7, 8 oktas','Le plafond est la base de la plus basse couche BKN ou OVC.'],
-['mc5','02','Buys Ballot\'s law','Back to the wind, northern hemisphere: low pressure on the left','À droite dans l\'hémisphère sud.'],
-['mc6','04','Fog versus mist','Fog: visibility below 1 000 m. Mist: 1 000 to 5 000 m','FG et BR dans les METAR.'],
-['mc7','10','METAR codes: FZRA, SHSN, VCTS','Freezing rain, snow showers, thunderstorm in the vicinity','VC : entre 8 et 16 km environ du point de référence.'],
-['mc8','04','Virga','Precipitation that evaporates before reaching the ground','Indice possible de microrafale sèche.'],
-['mc9','02','Jet stream definition','Narrow band of strong wind, 60 kt or more','Quelques milliers de km de long, quelques centaines de large, quelques-uns d\'épaisseur.'],
-['mc10','09','Three conditions for thunderstorms','Instability, moisture and a trigger (lifting) action','Déclencheurs : chauffage, relief, front, convergence.'],
-['mc11','09','Rime ice','White, opaque, brittle ice from small supercooled droplets','Se forme surtout sur les bords d\'attaque.'],
-['mc12','10','NSC and NCD','No significant cloud, and no cloud detected (automatic station)','NCD ne garantit pas l\'absence de nuages : c\'est ce que voit le capteur.']
+ATPL.qcm('050',[
+['mc1','03','The dry adiabatic lapse rate is about:',['3 °C per 1 000 ft (1 °C per 100 m)','1.8 °C per 1 000 ft','1.98 °C per 1 000 ft','3 °C per 100 m'],'Constant, pour l\'air non saturé.'],
+['mc2','03','The saturated adiabatic lapse rate at low levels in mid-latitudes is about:',['About 1.8 °C per 1 000 ft (0.6 °C per 100 m)','3 °C per 1 000 ft','0.6 °C per 1 000 ft','5 °C per 1 000 ft'],'Il augmente et tend vers le DALR quand il fait très froid.'],
+['mc3','01','In the ISA, the temperature decreases with height by:',['1.98 °C per 1 000 ft up to 36 090 ft','1.98 °C per 1 000 ft up to 65 600 ft','3 °C per 1 000 ft up to 36 090 ft','6.5 °C per 1 000 ft up to 11 km'],'On utilise 2 °C par 1 000 ft en calcul rapide.'],
+['mc4','10','Which cloud amounts, in oktas, correspond to FEW, SCT, BKN and OVC?',['1–2, 3–4, 5–7, 8 oktas','1–3, 4–5, 6–7, 8','1–2, 3–5, 6–7, 8','1–2, 3–4, 5–8, clear'],'Le plafond est la base de la plus basse couche BKN ou OVC.'],
+['mc5','02','According to Buys Ballot\'s law, in the northern hemisphere, with your back to the wind:',['low pressure is on your left','low pressure is on your right','high pressure is on your left','low pressure is straight ahead'],'À droite dans l\'hémisphère sud.'],
+['mc6','04','In a METAR, the difference between fog (FG) and mist (BR) is that:',['fog reduces visibility below 1 000 m, mist gives 1 000 to 5 000 m','fog reduces visibility below 1 500 m, mist gives 1 500 to 8 000 m','fog is made of smoke, mist of water droplets','fog occurs at night only, mist by day only'],'FG et BR dans les METAR.'],
+['mc7','10','In a METAR, what do FZRA, SHSN and VCTS mean?',['Freezing rain, snow showers, thunderstorm in the vicinity','Frozen rain, snow showers, visible thunderstorm','Freezing rain, blowing snow, thunderstorm overhead','Freezing drizzle, snow showers, volcanic ash in the vicinity'],'VC : entre 8 et 16 km environ du point de référence.'],
+['mc8','04','Virga is:',['Precipitation that evaporates before reaching the ground','precipitation that freezes before reaching the ground','a rotating cloud below a cumulonimbus','a line of dust raised by a gust front'],'Indice possible de microrafale sèche.'],
+['mc9','02','A jet stream is a narrow band of strong wind with a speed of at least:',['60 kt','30 kt','100 kt','120 kt'],'Quelques milliers de km de long, quelques centaines de large, quelques-uns d\'épaisseur.'],
+['mc10','09','Which three conditions are needed for a thunderstorm to form?',['Instability, moisture and a trigger (lifting) action','Stability, moisture and calm wind','Instability, dry air and subsidence','A cold front, a jet stream and high ground'],'Déclencheurs : chauffage, relief, front, convergence.'],
+['mc11','09','Rime ice is best described as:',['White, opaque, brittle ice from small supercooled droplets','clear, glossy ice from large supercooled droplets','white crystals deposited directly from vapour in clear air','clear ice formed from rain below a warm front'],'Se forme surtout sur les bords d\'attaque.'],
+['mc12','10','In an automatic METAR, NCD means:',['no cloud detected by the automatic system','no significant cloud','no change due','no current data'],'NCD ne garantit pas l\'absence de nuages : c\'est ce que voit le capteur.']
 ]);

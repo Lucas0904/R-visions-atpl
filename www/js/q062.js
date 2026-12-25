@@ -40,17 +40,17 @@ ATPL.qcm('062',[
 ['r37','07','At a fly-by waypoint, the aircraft:',['starts the turn before the waypoint','must pass overhead before turning','must hold before turning','turns only on ATC instruction'],'Le système anticipe le virage pour rejoindre le segment suivant. À un point fly-over, on passe d\'abord à la verticale.'],
 ['r38','07','The path of an RF leg is:',['a constant radius arc between two fixes','a straight line to a DME fix','a racetrack holding pattern','a heading to an altitude'],'Radius to fix : arc de rayon fixe, répétable au sol. L\'inclinaison varie donc avec le vent.']
 ]);
-ATPL.cards('062',[
-['rc1','02','QDM, QDR, QTE, QUJ','QDM: magnetic to station. QDR: magnetic from station. QTE: true from station. QUJ: true to station','Un radial VOR est un QDR.'],
-['rc2','03','Squawk 7500, 7600, 7700','Unlawful interference, radio failure, emergency','75 taken alive, 76 technical glitch, 77 going to heaven.'],
-['rc3','01','VHF range formula','Range (NM) = 1.23 × (√h1 + √h2), heights in ft','h1 et h2 : hauteurs de l\'émetteur et du récepteur.'],
-['rc4','02','One-in-sixty rule','1° at 60 NM is about 1 NM','Écart ≈ [[angle × distance|60]].'],
-['rc5','02','ILS full scale deflections','Localiser 2.5°, glide path about 0.7°','En atteignant la demi-échelle, l\'approche est généralement jugée non stabilisée.'],
-['rc6','02','Rate of descent on a 3° glide path','About 5 × ground speed (kt), in ft/min','À 140 kt : 700 ft/min.'],
-['rc7','02','VOR cone of confusion','Overhead area with no reliable indication, up to about 50° from the vertical','Le drapeau peut apparaître et le TO/FROM basculer.'],
-['rc8','06','GPS constellation','24 satellites nominal, 6 orbital planes, 55° inclination, about 20 200 km','Période d\'environ 12 heures. Galileo : 3 plans, 56°, environ 23 200 km.'],
-['rc9','06','SBAS versus GBAS','SBAS: corrections by geostationary satellite, wide area. GBAS: VHF broadcast from the airport','Le GBAS permet les approches GLS.'],
-['rc10','03','Weather radar band','X band, about 9 GHz, wavelength about 3 cm','Compromis entre réflexion sur les gouttes et pénétration.'],
-['rc11','01','Frequency bands','LF 30–300 kHz, MF 300–3 000 kHz, HF 3–30 MHz, VHF 30–300 MHz, UHF 300–3 000 MHz','SHF : 3 à 30 GHz.'],
-['rc12','07','RNP APCH minima lines','LNAV, LNAV/VNAV, LP, LPV','LP et LPV demandent SBAS.']
+ATPL.qcm('062',[
+['rc1','02','Which Q code is the true bearing FROM the station?',['QTE','QDR','QUJ','QDM'],'Un radial VOR est un QDR.'],
+['rc2','03','What do transponder codes 7500, 7600 and 7700 mean, in this order?',['Unlawful interference, radio failure, emergency','Radio failure, unlawful interference, emergency','Emergency, radio failure, unlawful interference','Unlawful interference, emergency, radio failure'],'75 taken alive, 76 technical glitch, 77 going to heaven.'],
+['rc3','01','Which formula gives the theoretical VHF range?',['Range (NM) = 1.23 × (√h1 + √h2), heights in ft','Range (NM) = 1.23 × √(h1 + h2), heights in ft','Range (NM) = 12.3 × (√h1 + √h2), heights in ft','Range (NM) = 1.23 × (h1 + h2), heights in ft'],'h1 et h2 : hauteurs de l\'émetteur et du récepteur.'],
+['rc4','02','According to the one-in-sixty rule, a track error of 1° after 60 NM gives an offset of about:',['1 NM','6 NM','0.6 NM','1.6 NM'],'Écart ≈ [[angle × distance|60]].'],
+['rc5','02','Full scale deflection on an ILS corresponds to about:',['Localiser 2.5°, glide path about 0.7°','localiser 10°, glide path about 3°','localiser 5°, glide path about 1.4°','localiser 0.7°, glide path about 2.5°'],'En atteignant la demi-échelle, l\'approche est généralement jugée non stabilisée.'],
+['rc6','02','On a 3° glide path, the rate of descent in ft/min is approximately:',['About 5 × ground speed (kt), in ft/min','10 × ground speed (kt)','3 × ground speed (kt)','5 × indicated airspeed, whatever the wind'],'À 140 kt : 700 ft/min.'],
+['rc7','02','The VOR cone of confusion is:',['Overhead area with no reliable indication, up to about 50° from the vertical','an area below 1 000 ft where signals bend','an area beyond the designated operational coverage','a sector where mountains reflect the signal'],'Le drapeau peut apparaître et le TO/FROM basculer.'],
+['rc8','06','The nominal GPS constellation consists of:',['24 satellites nominal, 6 orbital planes, 55° inclination, about 20 200 km','27 satellites, 3 orbital planes, 56° inclination, about 23 200 km','24 satellites, 3 orbital planes, 65° inclination, about 19 100 km','6 satellites, 1 orbital plane, 0° inclination, about 36 000 km'],'Période d\'environ 12 heures. Galileo : 3 plans, 56°, environ 23 200 km.'],
+['rc9','06','What distinguishes SBAS from GBAS?',['SBAS sends corrections by geostationary satellite over a wide area, GBAS by VHF from the airport','SBAS serves one airport only, GBAS a whole continent','SBAS needs an inertial reference, GBAS does not','SBAS works only with RAIM, GBAS only without'],'Le GBAS permet les approches GLS.'],
+['rc10','03','Airborne weather radar normally operates in the:',['X band, about 9 GHz, wavelength about 3 cm','L band, about 1 GHz, wavelength about 30 cm','VHF band, about 120 MHz, wavelength about 2.5 m','X band, about 9 GHz, wavelength about 30 cm'],'Compromis entre réflexion sur les gouttes et pénétration.'],
+['rc11','01','Which frequency band extends from 30 to 300 MHz?',['VHF','HF','UHF','MF'],'Chaque bande couvre un facteur 10 : LF 30 à 300 kHz, MF 300 à 3 000 kHz, HF 3 à 30 MHz, VHF 30 à 300 MHz, UHF 300 à 3 000 MHz.'],
+['rc12','07','Which lines of minima can appear on an RNP APCH chart?',['LNAV, LNAV/VNAV, LP, LPV','CAT I, CAT II, CAT III','VOR, NDB, SRA','RNAV 5, RNAV 1, RNP 4'],'LP et LPV demandent SBAS.']
 ]);

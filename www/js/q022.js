@@ -44,17 +44,17 @@ ATPL.qcm('022',[
 ['i39','15','An ARINC 429 data bus is characterised by:',['one transmitter sending one-way data to several receivers','several transmitters sharing a two-way bus','optical transmission only','analogue signals'],'ARINC 429 est unidirectionnel : un émetteur et jusqu\'à 20 récepteurs. Un échange dans les deux sens demande deux bus.'],
 ['i40','10','CPDLC allows:',['written exchanges between controller and pilot by data link','automatic voice recognition of clearances','transmission of FDR data after an accident','direct data exchange between two aircraft'],'Controller-pilot data link communications : messages normalisés, utiles contre les erreurs de compréhension et la saturation des fréquences.']
 ]);
-ATPL.cards('022',[
-['ic1','02','TAT formula','TAT = SAT × (1 + 0.2 × M²)','Températures en kelvins, pour un facteur de récupération de 1.'],
-['ic2','02','Local speed of sound','LSS = 38.95 × √T','LSS en kt, T en kelvins. À 15 °C : environ 661 kt.'],
-['ic3','02','White arc on the ASI','VS0 to VFE','Du décrochage en configuration atterrissage à la vitesse maximale volets sortis.'],
-['ic4','02','Green arc on the ASI','VS1 to VNO','Plage normale. L\'arc jaune va de VNO à VNE.'],
-['ic5','03','Dip and compass: where is the direct reading compass most accurate?','Near the magnetic equator','La composante horizontale y est maximale et l\'inclinaison quasi nulle.'],
-['ic6','03','ANDS','Accelerate North, Decelerate South','Hémisphère nord, caps est et ouest. Inversé dans l\'hémisphère sud.'],
-['ic7','04','Earth rate apparent drift of a DG','15 × sin(latitude) ° per hour','L\'indication diminue dans l\'hémisphère nord.'],
-['ic8','04','Rigidity of a gyroscope increases when…','rotor speed and moment of inertia increase','La précession, elle, diminue quand la rigidité augmente.'],
-['ic9','06','Fail-passive','After a failure: no significant out-of-trim or deviation, but the landing is not completed automatically','Le pilote reprend la main.'],
-['ic10','12','GPWS Modes 1 to 5','1 sink rate, 2 terrain closure, 3 altitude loss after take-off, 4 terrain clearance not in landing configuration, 5 below glide slope','Le radioaltimètre est l\'entrée essentielle du GPWS.'],
-['ic11','12','TA versus RA','TA: look and prepare. RA: follow the vertical guidance','On ne manœuvre pas sur une TA seule.'],
-['ic12','02','ISA temperature deviation effect on true altitude','4 % per 10 °C','Plus froid que l\'ISA : on est plus bas que l\'indication.']
+ATPL.qcm('022',[
+['ic1','02','Which formula gives the total air temperature (TAT), in kelvin, with a recovery factor of 1?',['TAT = SAT × (1 + 0.2 × M²)','TAT = SAT × (1 + 0.2 × M)','TAT = SAT × (1 − 0.2 × M²)','TAT = SAT + 0.2 × M²'],'Températures en kelvins, pour un facteur de récupération de 1.'],
+['ic2','02','Which formula gives the local speed of sound, in knots, with T in kelvin?',['LSS = 38.95 × √T','LSS = 38.95 × T','LSS = 38.95 × √p, with p in hPa','LSS = 661 × √T'],'LSS en kt, T en kelvins. À 15 °C : environ 661 kt.'],
+['ic3','02','The white arc on the airspeed indicator extends from:',['VS0 to VFE','VS1 to VNO','VS1 to VFE','VS0 to VNO'],'Du décrochage en configuration atterrissage à la vitesse maximale volets sortis.'],
+['ic4','02','The green arc on the airspeed indicator extends from:',['VS1 to VNO','VS0 to VFE','VNO to VNE','VS1 to VNE'],'Plage normale. L\'arc jaune va de VNO à VNE.'],
+['ic5','03','A direct reading magnetic compass is most accurate:',['Near the magnetic equator','near the magnetic poles','at 45° magnetic latitude','near the geographic poles'],'La composante horizontale y est maximale et l\'inclinaison quasi nulle.'],
+['ic6','03','Northern hemisphere, direct reading compass on an easterly or westerly heading. The acceleration error makes the compass show:',['a turn towards north when accelerating, towards south when decelerating','a turn towards south when accelerating, towards north when decelerating','a turn towards north in both cases','no error, as it only appears on north and south headings'],'Hémisphère nord, caps est et ouest. Inversé dans l\'hémisphère sud.'],
+['ic7','04','The apparent drift of a directional gyro caused by earth rotation is:',['15 × sin(latitude) ° per hour','15 × cos(latitude) ° per hour','15 × tan(latitude) ° per hour','15° per hour at every latitude'],'L\'indication diminue dans l\'hémisphère nord.'],
+['ic8','04','The rigidity of a gyroscope increases when:',['rotor speed and moment of inertia increase','the rotor speed decreases and its mass increases','the mass is concentrated near the spin axis','the applied force increases'],'La précession, elle, diminue quand la rigidité augmente.'],
+['ic9','06','A fail-passive automatic landing system is one in which, after a failure:',['After a failure: no significant out-of-trim or deviation, but the landing is not completed automatically','the approach, flare and landing are completed automatically','the aircraft pitches up to go around by itself','a large trim change occurs, and the landing is aborted'],'Le pilote reprend la main.'],
+['ic10','12','Which GPWS mode warns of an excessive closure rate with terrain?',['Mode 2','Mode 1','Mode 3','Mode 5'],'Le radioaltimètre est l\'entrée essentielle du GPWS.'],
+['ic11','12','How should the crew react to TCAS advisories?',['TA: look and prepare. RA: follow the vertical guidance','TA: manoeuvre vertically. RA: ask ATC for a clearance','TA and RA: turn away from the intruder','TA: follow the vertical guidance. RA: look and prepare'],'On ne manœuvre pas sur une TA seule.'],
+['ic12','02','At a constant indicated altitude, true altitude changes with ISA deviation by about:',['4 % per 10 °C','1% per 10 °C','10% per 10 °C','4 ft per 1 000 ft per 10 °C'],'Plus froid que l\'ISA : on est plus bas que l\'indication.']
 ]);

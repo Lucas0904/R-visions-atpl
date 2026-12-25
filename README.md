@@ -3,7 +3,7 @@
 Appli de révision ATPL(A) et CPL(A), installable sur iPhone et iPad et utilisable hors ligne. Questions en anglais, explications en français.
 
 - **Contenu** : instruments (022), météorologie (050), radionavigation (062) et un parcours CPL (oral et vol de test).
-- **Exercices** : imagés, QCM, calculs et cartes éclair. Les exercices imagés et les calculs sont générés à chaque passage.
+- **Exercices** : imagés, QCM et calculs. Les exercices imagés et les calculs sont générés à chaque passage.
 - **Mémoire** : répétition espacée, sans objectif quotidien.
 - **Examen blanc** chronométré, au rythme du vrai examen.
 
@@ -22,7 +22,7 @@ Puis ouvrir http://localhost:8080. Il n'y a ni dépendance ni étape de compilat
 | Dossier | Contenu |
 | --- | --- |
 | `www/` | L'appli complète, à héberger telle quelle |
-| `www/js/q*.js`, `www/js/cpl.js` | Questions et cartes éclair |
+| `www/js/q*.js`, `www/js/cpl.js` | Questions |
 | `www/js/lecons-*.js` | Leçon détaillée de chaque exercice (format décrit dans `core.js`) |
 | `www/js/schemas.js` | Schémas des leçons |
 | `www/js/generators.js` | Exercices imagés et calculs ATPL |

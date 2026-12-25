@@ -290,54 +290,90 @@ x Cap vers une altitude : leg VA.
 = QDR = QDM ± 180. QTE = QDR + déclinaison (est positive). QUJ = QTE ± 180.
 ? La déclinaison à appliquer dépend du lieu où l'on mesure : à l'avion pour un ADF, à la station pour un VOR ou un gonio.
 ! Pour tracer sur une carte depuis la station, il te faut un QTE.
+x Il part bien de la station, mais il est magnétique : c'est la radiale.
+x Il est vrai, mais vers la station.
+x Il est magnétique et vers la station.
 # rc2
 ? 7500 intervention illicite, 7600 panne radio, 7700 détresse ou urgence. Ces codes déclenchent une alarme sur l'écran du contrôle.
 ? Si un code t'a été attribué, garde-le en urgence sauf instruction ou raison particulière. En intervention illicite, 7500, ou 7700 si la situation l'impose.
 ! Passe par STBY ou change les chiffres dans un ordre qui évite d'afficher un de ces codes par erreur, selon ton équipement.
+x 7500 et 7600 sont inversés : l'erreur ferait croire à un détournement.
+x 7700 est l'urgence, 7500 l'intervention illicite.
+x 7600 est la panne radio et 7700 l'urgence.
 # rc3
 @ horizon
 = Horizon : (R + h)² = R² + d², donc d ≈ √(2 × R × h). Avec R réel, le facteur est 1,06 ; avec [[4|3]] × R pour la réfraction, 1,23. On additionne les horizons des deux antennes.
 - R = 3 440 NM ; h converti de ft en NM par 6 076
 ? Vérification : √(2 × [[4|3]] × [[3 440|6 076]]) = 1,23.
 ! FL350 et station au niveau de la mer : 1,23 × √35 000 = 230 NM. La racine s'applique à chaque hauteur, jamais à la somme.
+x Chaque antenne a son propre horizon. On additionne les deux distances, pas les hauteurs.
+x À 10 000 ft, cela donnerait 1 230 NM au lieu de 123.
+x Sans la racine, la portée serait proportionnelle à la hauteur, ce que la courbure de la Terre interdit.
 # rc4
 @ soixante
 = Sur un cercle de rayon 60 NM, le périmètre fait 377 NM pour 360°, donc 1,05 NM par degré. Plus exactement, 1 radian = 57,3°, arrondi à 60.
 ? L'erreur est de 5 % aux petits angles, et diminue vers 20 à 25° parce que la tangente augmente plus vite que l'arc.
 ! Même règle dans le plan vertical : 1° de pente fait environ 100 ft par NM, car [[6 076|60]] = 101.
+x C'est l'écart pour environ 6°.
+x Il faudrait 36 NM de distance, ou un angle de 0,6°.
+x La règle donne 1 NM. La valeur exacte est 1,05 NM.
 # rc5
 ? Le localizer est réglé pour une largeur de 210 m au seuil (±105 m). Pour une piste de 3 000 m, l'antenne est à 3 300 m environ : arctan([[105|3 300]]) = 1,8°. L'angle réel dépend donc de la longueur de piste ; 2,5° est la valeur nominale retenue à l'examen.
 = Glide : pleine échelle à 0,24 × θ. Pour θ = 3°, 0,72°. Au FAF à 10 NM, cela fait 760 ft ; à 1 NM, 76 ft.
 ! La sensibilité augmente à l'approche : corrections de plus en plus petites. Demi-échelle dépassée sous 1 000 ft, on remet normalement les gaz.
+x 10° est la pleine échelle d'un VOR, et 3° la pente elle-même.
+x C'est la largeur totale, d'un bord à l'autre, pas l'écart d'un seul côté.
+x Les deux valeurs sont inversées.
 # rc6
 @ pente
 = Vz = GS × tan(3°). GS en kt = [[6 076|60]] = 101,3 ft/min. 101,3 × 0,0524 = 5,31, arrondi à 5.
 ? La règle sous-estime de 6 %. À 140 kt : 700 par la règle, 743 en exact.
 ! Pour une autre pente, multiplie par [[pente|3]]. Utilise la vitesse sol, pas l'IAS : 20 kt de vent arrière font environ 100 ft/min de plus.
+x Cela correspond à une pente de presque 6°.
+x Cela correspond à une pente d'environ 1,7°.
+x La trajectoire est fixée par rapport au sol. C'est donc la vitesse sol qui compte.
 # rc7
 ? L'antenne VOR rayonne peu vers le haut. Au-dessus d'un angle de site d'environ 40°, soit 50° depuis la verticale, le signal est trop faible.
 = Rayon du cône = hauteur × tan(50°) = 1,19 × hauteur. Au FL300 (4,9 NM) : 5,9 NM de rayon, donc 1,5 min à 460 kt pour le traverser.
 ! Garde le cap pendant la traversée, ne poursuis pas l'aiguille. Le passage est noté au basculement TO vers FROM.
+x Les basses hauteurs posent un problème de portée, pas de cône.
+x Hors de la couverture, le risque est l'interférence avec une autre balise.
+x C'est une erreur de propagation, liée au site.
 # rc8
 = Kepler : T = 2π × √([[a³|μ]]). a = 6 371 + 20 200 = 26 570 km donne T = 11 h 58, soit une demi-journée sidérale.
 - μ : constante gravitationnelle terrestre, 398 600 km³/s²
 ? Chaque satellite repasse donc au même endroit 4 minutes plus tôt chaque jour. L'inclinaison de 55° laisse les hautes latitudes avec des satellites bas sur l'horizon.
 ! L1 : 1 575,42 MHz. L5 : 1 176,45 MHz, dédiée à la sécurité. Le segment sol principal est à Colorado Springs.
+x Trois plans et 56° décrivent la constellation Galileo.
+x Ces chiffres décrivent GLONASS.
+x Ce serait une constellation géostationnaire, sans couverture des pôles.
 # rc9
 ? SBAS modélise les erreurs sur un continent, puis les diffuse par satellite. GBAS les mesure sur l'aéroport et envoie corrections, intégrité et trajectoires par VHF, pour plusieurs pistes à la fois.
 ! Précision GBAS inférieure à 1 m, CAT I et au-delà selon équipement. ABAS, troisième famille, regroupe RAIM et l'aide inertielle ou barométrique.
+x Les deux couvertures sont inversées.
+x L'augmentation par une centrale embarquée est l'ABAS.
+x SBAS surveille lui-même l'intégrité et rend le RAIM inutile dans sa zone.
 # rc10
 = λ = [[c|f]] = [[3 × 10⁸|9,375 × 10⁹]] = 3,2 cm. Avec une antenne de 70 cm : faisceau ≈ [[70 × 3,2|70]] = 3,2°.
 ? Une longueur d'onde plus courte verrait les nuages mais serait absorbée. Plus longue, elle traverserait mieux mais demanderait une antenne trop grande pour un nez d'avion.
 ! À 80 NM, 3,2° couvrent 4,3 NM de large, soit 26 000 ft de haut : l'image est une moyenne d'une grande tranche.
+x C'est la bande du DME et du radar secondaire. L'onde serait trop longue pour les gouttes.
+x Les gouttes ne renverraient presque rien à cette longueur d'onde.
+x La bande est juste, mais à 9 GHz la longueur d'onde est de 3 cm.
 # rc11
 = λ = [[300|f]], avec λ en mètres et f en MHz. Les bandes sont des puissances de 10 : de 10 à 1 m pour la VHF.
 - LF et MF : NDB ; HF : communications océaniques ; VHF : voix, VOR, localizer
 - UHF : glide, DME, SSR, GNSS ; SHF : radar météo, radioaltimètre (4,2 à 4,4 GHz)
 ! Fréquence en hausse : portée de l'onde de sol en baisse, parasites en baisse, antennes plus petites.
+x La HF va de 3 à 30 MHz.
+x L'UHF va de 300 à 3 000 MHz. Elle contient le DME et l'alignement de descente ILS.
+x La MF va de 300 à 3 000 kHz.
 # rc12
 ? LNAV : latéral linéaire, MDA. LNAV/VNAV : vertical barométrique ou SBAS, DA. LP : latéral angulaire SBAS, sans vertical, si un obstacle empêche LPV. LPV : latéral et vertical angulaires.
 ! LP et LPV ne sont jamais publiés ensemble pour une même approche. Vérifie l'annonce de ton équipement (LPV, L/VNAV, LNAV) avant de choisir la ligne de minima.
+x Ce sont les catégories d'approche de précision, ILS, MLS ou GLS.
+x Ces approches n'utilisent pas la navigation par satellite.
+x Ce sont des spécifications de navigation en route ou en zone terminale.
 # gr1
 ? Trois informations suffisent : l'OBS coupe le ciel en deux par l'axe choisi, l'aiguille indique le côté, le drapeau indique devant ou derrière la station.
 = Le drapeau est TO si l'écart entre QDM et OBS est inférieur à 90°, FROM au-delà. L'aiguille vient de la différence radial − OBS, limitée à ±10°.
