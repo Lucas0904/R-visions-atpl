@@ -36,7 +36,7 @@ Puis ouvrir http://localhost:8080. Il n'y a ni dépendance ni étape de compilat
 
 ## Installer sur iPhone ou iPad
 
-Une fois l'appli hébergée en HTTPS, ouvrir son adresse dans Safari, puis Partager et « Sur l'écran d'accueil ».
+Ouvrir https://lucas0904.github.io/R-visions-atpl/ dans Safari, puis Partager et « Sur l'écran d'accueil ».
 
 La progression est enregistrée sur l'appareil. L'onglet Progrès permet de l'exporter et de l'importer.
 
