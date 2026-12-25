@@ -2,7 +2,7 @@
 'use strict';
 const $=s=>document.querySelector(s),DAY=864e5,main=$('main');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const md=s=>esc(s).replace(/\[\[(.+?)\|(.+?)\]\]/g,'<span class="frac"><span>$1</span><span>$2</span></span>');
+const md=s=>esc(s).replace(/(\d) (?=\d{3}(?!\d)|°|%|(?:kt|ft|NM|hPa|km|kg|min|MHz|GHz|kHz|[mshKLV])(?![\wÀ-ÿ]))/g,'$1\u00a0').replace(/\[\[(.+?)\|(.+?)\]\]/g,'<span class="frac"><span>$1</span><span>$2</span></span>');
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem('atpl.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('atpl.'+k,JSON.stringify(v))}catch{}}};
 const S=ATPL.subjects,items=[...ATPL.items.values()],sub=id=>S.find(s=>s.id===id);
@@ -40,7 +40,11 @@ async function flush(){if(busy||!db)return;busy=true;
 /* ---- Réglages et séance ---- */
 let cfg=Object.assign({subs:S.filter(s=>s.track==='atpl').map(s=>s.id),types:Object.keys(TYPES),n:10,ord:'mix'},ls.get('cfg',{}));
 let ses=ls.get('session',null),ex=ls.get('exam',null),view='home',exCfg={s:'022',n:20},tick=0;
-if(ses&&!ATPL.items.has(ses.cur?.id))ses=null;
+// hist : questions de la séance dans l'ordre, pos : celle affichée. Les séances d'avant l'historique n'avaient que cur.
+function fix(x){if(x?.cur&&!x.hist){x.cur.no=x.i;x.hist=[x.cur];x.pos=0}if(!x?.hist?.length||x.hist.some(c=>!ATPL.items.has(c.id)))return null;delete x.cur;return x}
+ses=fix(ses);
+const cur=()=>ses?.hist[ses.pos],last=()=>ses.f.n&&ses.i>=ses.f.n&&ses.pos===ses.hist.length-1;
+let flash=0;const calm=()=>{clearTimeout(flash);flash=0};
 const pool=f=>items.filter(it=>f.ids?f.ids.includes(it.id):f.subs.includes(it.s)&&f.types.includes(it.type)&&(!f.ch||f.ch===it.ch));
 // On tire d'abord le type, pour que les exercices imagés sortent aussi souvent que les QCM, bien plus nombreux.
 function byType(a){const w={img:3,qcm:3,calc:1.5,card:1.5},t=[...new Set(a.map(i=>i.type))];let x=Math.random()*t.reduce((n,k)=>n+w[k],0);const k=t.find(k=>(x-=w[k])<0)||t[0];return shuf(a.filter(i=>i.type===k))[0].id}
@@ -52,43 +56,60 @@ function nextId(){const f=ses.f,seen=new Set(ses.asked);
  if(f.ord==='rnd')return byType(c);
  const g={due:[],neu:[],ok:[]};c.forEach(it=>g[bucket(it)].push(it));g.due=shuf(g.due).sort((a,z)=>R(P[a.id])-R(P[z.id])).slice(0,6);
  const x=Math.random(),o=x<.55?['due','neu','ok']:x<.9?['neu','due','ok']:['ok','due','neu'];return byType(g[o.find(k=>g[k].length)])}
-function build(id){const it=ATPL.items.get(id),q=it.make();if(q.o){const ok=q.o[0];q.o=shuf([...new Set(q.o)]);q.ok=q.o.indexOf(ok)}return{id,...q}}
-function start(f){ses={f:{...cfg,...f},i:0,good:0,asked:[],redo:[],log:[],cur:null};advance()}
-function advance(){const n=ses.f.n;const id=n&&ses.i>=n?null:nextId();if(!id){ses.cur=null;return done()}ses.asked.push(id);ses.cur=build(id);ses.i++;view='quiz';saveSes();render();scrollTo(0,0)}
-const saveSes=()=>ls.set('session',ses);
-function answer(a){const c=ses.cur;if(c.done)return;let ok;
+function build(id){const it=ATPL.items.get(id),q=it.make();if(q.o){if(it.type==='qcm')q.src=[...q.o];const ok=q.o[0];q.o=shuf([...new Set(q.o)]);q.ok=q.o.indexOf(ok)}return{id,...q}}
+function start(f){ses={f:{...cfg,...f},i:0,good:0,asked:[],redo:[],log:[],hist:[],pos:-1};advance()}
+function advance(){calm();const n=ses.f.n,id=n&&ses.i>=n?null:nextId();if(!id)return done();ses.asked.push(id);ses.i++;ses.hist.push({...build(id),no:ses.i});if(ses.hist.length>40)ses.hist.shift();ses.pos=ses.hist.length-1;show()}
+const show=()=>{view='quiz';saveSes();render();scrollTo(0,0)};
+// Avancer ou reculer. Une question passée sans réponse n'est pas notée et reste accessible en arrière.
+function move(d){if(view==='exam'){if(ex&&!ex.end&&ex.qs[ex.i+d]){ex.i+=d;saveEx();render();scrollTo(0,0)}return}
+ if(view!=='quiz'||!cur())return;calm();if(ses.hist[ses.pos+d]){ses.pos+=d;return show()}if(d>0){if(!last())advance();else if(cur().done)done()}}
+const saveSes=()=>ls.set('session',ses?.over?null:ses);
+function answer(a){const c=cur();if(c.done)return;let ok;
  if(c.o)ok=a===c.ok;else if(c.letters)ok=a===c.ok;else if('num'in c)ok=Math.abs(a-c.num)<=c.tol;else if(c.tap)ok=Math.hypot(a[0]-c.tap[0],a[1]-c.tap[1])<=c.tap[2];
- c.done=1;c.a=a;c.good=ok;settle(c,ok?2:0)}
-function settle(c,g){c.prev=P[c.id]?{...P[c.id]}:null;c.next=grade(c.id,g);c.g=g;if(g){ses.good++}else if(!ses.f.n||ses.i<ses.f.n)ses.redo.push({id:c.id,at:ses.i+4});ses.log.push([c.id,g]);saveSes();render();$('#fb')?.scrollIntoView({block:'nearest'})}
-function guessed(){const c=ses.cur;if(c.prev)P[c.id]=c.prev;else delete P[c.id];c.next=grade(c.id,1);c.g=1;ses.log[ses.log.length-1][1]=1;saveSes();render()}
-function done(){view='end';ls.set('session',null);render();scrollTo(0,0)}
+ c.done=1;c.a=a;c.good=ok;settle(c,ok&&!c.peek?2:0);
+ // Juste : on laisse voir la réponse un instant, puis question suivante.
+ if(ok){flash=setTimeout(()=>{flash=0;if(view==='quiz'&&cur()===c)move(1)},750);render()}else $('.res,.opts,.let,.ans,#fb')?.scrollIntoView({block:'start'})}
+function settle(c,g){c.prev=P[c.id]?{...P[c.id]}:null;c.next=grade(c.id,g);c.g=g;if(g){ses.good++}else if(!ses.f.n||ses.i<ses.f.n)ses.redo.push({id:c.id,at:ses.i+4});ses.log.push([c.id,g]);saveSes();render()}
+const canDoubt=c=>c?.g===2&&c.a!=='card'&&ses.log[ses.log.length-1]?.[0]===c.id;
+function guessed(c){if(!canDoubt(c))return;if(c.prev)P[c.id]=c.prev;else delete P[c.id];c.next=grade(c.id,1);c.g=1;ses.log[ses.log.length-1][1]=1;saveSes();render()}
+function done(){calm();view='end';ses.over=1;saveSes();render();scrollTo(0,0)}
 
 /* ---- Rendu ---- */
-const head=(it,l,r)=>`<div class="qh"><button class="txt" data-a="stop">${l}</button><b>${r}</b><span>${esc(sub(it.s).fr)}, ${esc(sub(it.s).ch[it.ch])}</span></div>`;
+const arrow=(d,on)=>`<button class="arr" data-a="move" data-v="${d}" aria-label="Question ${d<0?'précédente':'suivante'}" ${on?'':'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+const head=(it,l,r,back,fwd)=>`<div class="qh"><button class="txt" data-a="stop">${l}</button><b>${r}</b><div class="arrs">${arrow(-1,back)}${arrow(1,fwd)}</div><span>${esc(sub(it.s).fr)}, ${esc(sub(it.s).ch[it.ch])}</span></div>`;
+const unit=(v,u)=>String(v).replace('.',',').replace('-','−')+(u==='°'?'':' ')+u;
+const numRes=c=>`<p class="res ${c.good?'good':'bad'}">${c.a==null?'Sans réponse.':`Ta réponse : ${esc(unit(c.a,c.unit))}.`} Attendu : ${unit(Math.abs(c.num)<100&&Math.abs(c.num-Math.round(c.num))>.04?c.num.toFixed(1):Math.round(c.num),c.unit)}</p>`;
 const optsHtml=(c,sel,show)=>c.o?`<div class="opts">${c.o.map((o,i)=>`<button data-a="opt" data-v="${i}" class="${show?(i===c.ok?'good':i===sel?'bad':'dim'):i===sel?'sel':''}" ${show?'disabled':''}>${md(o)}${show&&i===c.ok?'<i>Bonne réponse</i>':show&&i===sel?'<i>Ta réponse</i>':''}</button>`).join('')}</div>`
  :c.letters?`<div class="let">${c.letters.map(l=>`<button data-a="let" data-v="${l}" class="${show?(l===c.ok?'good':l===sel?'bad':'dim'):l===sel?'sel':''}" ${show?'disabled':''}>${l}</button>`).join('')}</div>`
- :'num'in c?(show?`<p class="res ${c.good?'good':'bad'}">${sel==null?'Sans réponse.':`Ta réponse : ${esc(String(sel).replace('.',',').replace('-','−'))} ${c.unit}.`} Attendu : ${String(Math.abs(c.num)<20&&c.num%1?c.num.toFixed(1):Math.round(c.num)).replace('.',',').replace('-','−')} ${c.unit}</p>`:`<form id="nf"><label for="num">Ta réponse, en ${c.unit}</label><div>${c.neg?'<button type="button" class="sec" data-a="sign" id="sign" aria-label="Changer le signe">±</button>':''}<input id="num" inputmode="decimal" autocomplete="off" value="${sel??''}"><button class="pri">Valider</button></div></form>`):'';
+ :'num'in c?(show?numRes(c):`<form id="nf"><label for="num">Ta réponse, en ${c.unit}</label><div>${c.neg?'<button type="button" class="sec" data-a="sign" id="sign" aria-label="Changer le signe">±</button>':''}<input id="num" inputmode="decimal" autocomplete="off" value="${sel??''}"><button class="pri">Valider</button></div></form>`):'';
 const figHtml=(c,show,sel)=>{const f=show&&c.after?c.after:c.fig;return f?`<div class="fig ${c.letters&&!show?'live':''} ${c.fig.includes('class="two"')?'wide':''}" ${show&&c.letters?`data-ok="${c.ok}"`:''}>${f}</div>`:''};
+// Un exercice chiffré donne ses étapes séparées par des retours à la ligne.
+const short=s=>{const a=s.split('\n');return a.length>1?`<ol class="steps">${a.map(x=>`<li>${md(x)}</li>`).join('')}</ol>`:`<p>${md(s)}</p>`};
+function lesson(c){const l=ATPL.lessons.get(c.id);if(!l)return'';const ps=a=>a.map(x=>`<p>${md(x)}</p>`).join(''),it=ATPL.items.get(c.id);
+ const src=c.src||(it.type==='qcm'?it.make().o:null),mine=c.o&&typeof c.a==='number'?c.o[c.a]:null;
+ const wr=src?src.slice(1).map((o,i)=>[o,l.x[i]]).filter(w=>w[1]).sort((a,b)=>(b[0]===mine)-(a[0]===mine)):[];
+ return`<div class="lesson">${l.why.length?`<h4>Pourquoi</h4>${ps(l.why)}`:''}${l.fig&&ATPL.sch[l.fig]?`<div class="sch">${ATPL.sch[l.fig]()}</div>`:''}${l.from.length?`<h4>D'où ça vient</h4>${ps(l.from)}`:''}${l.terms.length?`<ul class="terms">${l.terms.map(x=>`<li>${md(x)}</li>`).join('')}</ul>`:''}${wr.length?`<h4>Pourquoi pas les autres</h4><ul class="wrong">${wr.map(([o,w])=>`<li><b>${md(o)}</b>${o===mine?' <small>ta réponse</small>':''}<br>${md(w)}</li>`).join('')}</ul>`:''}${l.keep.length?`<h4>À retenir</h4>${ps(l.keep)}`:''}</div>`}
 const refer=it=>it.s==='cpl'?`Test CPL, ${esc(sub('cpl').ch[it.ch])}.`:`Matière ${it.s}, chapitre ${it.ch} du programme.`;
-const feedback=c=>`<div id="fb" class="${c.g?'good':'bad'}"><h3>${c.g===2?'Juste':c.g===1?'Noté comme hésitant':'À revoir'}</h3><p>${md(c.ex)}</p><p class="meta">${refer(ATPL.items.get(c.id))} Prochain rappel ${when(c.next)}.</p>
- <div class="row"><button class="pri" data-a="next" id="next">${ses.f.n&&ses.i>=ses.f.n?'Voir le bilan':'Suivant'}</button>${c.g===2&&!('a'in c&&c.a==='card')?'<button class="sec" data-a="guess">J\'hésitais</button>':''}<button class="txt" data-a="report" data-v="${c.id}">Signaler une erreur</button></div></div>`;
-function quiz(){const c=ses.cur,it=ATPL.items.get(c.id),isCard=it.type==='card';
- let body;if(isCard)body=`<h2>${md(c.q)}</h2>${c.done||c.shown?`<div class="ans"><p>${md(c.a0||c.a)}</p></div>`:''}${c.done?feedback(c):c.shown?`<p>${md(c.ex)}</p><div class="row three"><button class="sec" data-a="card" data-v="0">Raté</button><button class="sec" data-a="card" data-v="1">Hésitant</button><button class="pri" data-a="card" data-v="2">Su</button></div>`:'<button class="pri big" data-a="show">Voir la réponse</button>'}`;
- else body=`<h2>${md(c.q)}</h2>${optsHtml(c,c.a,c.done)}${c.done?feedback(c):''}`;
- return`<section class="quiz">${head(it,'Arrêter',ses.f.n?`${ses.i} sur ${ses.f.n}`:`Question ${ses.i}`)}<div class="qa ${c.fig?'has':''}">${figHtml(c,c.done,c.a)}<div>${body}</div></div></section>`}
+const feedback=c=>`<div id="fb" class="${c.g?'good':'bad'}"><h3>${c.g===2?'Juste':c.g===1?'Noté comme hésitant':c.good?'Juste, avec l\'explication sous les yeux':'À revoir'}</h3>${short(c.ex)}${lesson(c)}<p class="meta">${refer(ATPL.items.get(c.id))} Prochain rappel ${when(c.next)}.</p>
+ <div class="row foot"><button class="pri" data-a="next" id="next">${last()?'Voir le bilan':'Suivant'}</button>${canDoubt(c)?'<button class="sec" data-a="guess">J\'hésitais</button>':''}<button class="txt" data-a="report" data-v="${c.id}">Signaler une erreur</button></div></div>`;
+function quiz(){const c=cur(),it=ATPL.items.get(c.id),before=ses.hist[ses.pos-1];let body;
+ if(it.type==='card')body=`<h2>${md(c.q)}</h2>${c.done||c.shown?`<div class="ans"><p>${md(c.a0||c.a)}</p></div>`:''}${c.done?feedback(c):c.shown?`${short(c.ex)}${lesson(c)}<div class="row three foot"><button class="sec" data-a="card" data-v="0">Raté</button><button class="sec" data-a="card" data-v="1">Hésitant</button><button class="pri" data-a="card" data-v="2">Su</button></div>`:'<button class="pri big" data-a="show">Voir la réponse</button>'}`;
+ else body=`<h2>${md(c.q)}</h2>${optsHtml(c,c.a,c.done)}${c.done?(flash?'<p class="flash" role="status">Juste</p>':feedback(c)):`<button class="txt" data-a="peek" aria-expanded="${!!c.peek}">${c.peek?'Masquer l\'explication':'Voir l\'explication'}</button>${c.peek===1?`<div id="fb" class="peek"><p class="meta">Explication ouverte avant la réponse : la question reviendra bientôt.</p>${short(c.ex)}${lesson(c)}</div>`:''}`}`;
+ const strip=!c.done&&canDoubt(before)?`<p class="prevq"><b>Juste.</b> <button class="txt" data-a="move" data-v="-1">Revoir l'explication</button> <button class="txt" data-a="doubt">J'hésitais</button></p>`:'';
+ return`<section class="quiz">${head(it,'Arrêter',ses.f.n?`${c.no} sur ${ses.f.n}`:`Question ${c.no}`,ses.pos>0,!last()||c.done)}${strip}<div class="qa ${c.fig?'has':''}">${figHtml(c,c.done,c.a)}<div>${body}</div></div></section>`}
 const cnt=a=>{const g={ok:0,due:0,neu:0};a.forEach(it=>g[bucket(it)]++);return g};
 const bar=g=>{const t=g.ok+g.due+g.neu||1;return`<div class="bar" role="img" aria-label="${g.ok} solides, ${g.due} à rafraîchir, ${g.neu} jamais vues"><i class="ok" style="width:${g.ok/t*100}%"></i><i class="due" style="width:${g.due/t*100}%"></i></div>`};
 const chips=(name,list,cur)=>`<div class="chips">${list.map(([v,l,x])=>`<button data-a="${name}" data-v="${v}" aria-pressed="${Array.isArray(cur)?cur.includes(v):cur===v}">${l}${x?`<small>${x}</small>`:''}</button>`).join('')}</div>`;
 const horizon=`<svg class="hz" viewBox="0 0 1200 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="rotate(-6 600 190)"><rect x="-200" y="-300" width="1600" height="490" fill="#1b83d8"/><rect x="-200" y="190" width="1600" height="400" fill="#8a5526"/><path d="M-200 190H1400" stroke="#fff" stroke-width="4"/>${[-1,1,2].map(i=>`<path d="M${600-(i%2?34:66)} ${190+i*38}H${600+(i%2?34:66)}" stroke="#fff" stroke-width="3" opacity=".9"/>`).join('')}</g><path d="M440 184h96v24h-14v-11h-82zM760 184h-96v24h14v-11h82zM593 183h14v14h-14z" fill="#111" stroke="#fff" stroke-width="2"/></svg>`;
 function home(){const av=pool(cfg),g=cnt(av),tr=[['atpl','ATPL'],['cpl','CPL']].filter(([k])=>S.some(s=>s.track===k)),num=cfg.ord==='due'?g.due:cfg.ord==='neu'?g.neu:av.length;
  return`<header class="top">${horizon}<h1>Révision ATPL</h1></header><section class="set">
- ${ses?.cur?`<div class="resume"><p>Une séance est en pause à la question ${ses.i}${ses.f.n?' sur '+ses.f.n:''}.</p><button class="sec" data-a="resume">Reprendre</button></div>`:''}
+ ${ses&&!ses.over?`<div class="resume"><p>Une séance est en pause à la question ${cur().no}${ses.f.n?' sur '+ses.f.n:''}.</p><button class="sec" data-a="resume">Reprendre</button></div>`:''}
  <div class="cols"><div>${tr.map(([k,l])=>`<h2>${tr.length>1?({atpl:'Matières ATPL',cpl:'Parcours CPL'})[k]:'Matières'}</h2>${chips('sub',S.filter(s=>s.track===k).map(s=>[s.id,s.fr,items.filter(i=>i.s===s.id).length+' exercices']),cfg.subs)}`).join('')}<h2>Exercices</h2>${chips('type',Object.entries(TYPES),cfg.types)}</div>
  <div><h2>Priorité</h2>${chips('ord',Object.entries(ORD),cfg.ord)}<h2>Nombre de questions</h2>${chips('n',[['5','5'],['10','10'],['20','20'],['0','Sans fin']],String(cfg.n))}
  <div class="gob"><button class="pri big" data-a="go" ${num?'':'disabled'}>${num?'Commencer':av.length?(cfg.ord==='due'?'Rien à rafraîchir':'Tout a déjà été vu'):'Choisis une matière et un exercice'}</button></div><p class="meta">${g.due?`${g.due} à rafraîchir, `:''}${g.neu} jamais vues dans ta sélection. Tu peux t'arrêter à tout moment.</p></div></div></section>`}
 function prog(){const err=items.filter(i=>P[i.id]&&!P[i.id].k),seen=items.filter(i=>P[i.id]).length;
  return`<section class="page"><h1>Progrès</h1><p>${seen?`${seen} exercice${seen>1?'s':''} vu${seen>1?'s':''} sur ${items.length}.`:'Tes résultats apparaîtront ici dès la première question.'} <span id="sync">${syncText()}</span></p>
- ${err.length?`<div class="resume"><p>${err.length} exercice${err.length>1?'s':''} raté${err.length>1?'s':''} la dernière fois.</p><button class="pri" data-a="errs">Revoir</button></div>`:''}
+ ${err.length?`<div class="resume"><p>${err.length} exercice${err.length>1?'s':''} à revoir.</p><button class="pri" data-a="errs">Revoir</button></div>`:''}
  <p class="key"><i class="ok"></i>Solide <i class="due"></i>À rafraîchir <i class="neu"></i>Jamais vu</p>
  <div class="subs">${S.map(s=>{const its=items.filter(i=>i.s===s.id),g=cnt(its);return`<article><h2>${s.track==='cpl'?'':s.id+' '}${s.fr}</h2><p class="big3"><b>${g.ok}</b> solide${g.ok>1?'s':''} <b>${g.due}</b> à rafraîchir <b>${g.neu}</b> jamais vu${g.neu>1?'s':''}</p>${bar(g)}<ul>${Object.entries(s.ch).sort().map(([c,l])=>{const x=its.filter(i=>i.ch===c);return x.length?`<li><button data-a="chap" data-v="${s.id}|${c}"><span>${esc(l)}</span>${bar(cnt(x))}<span class="go">Réviser</span></button></li>`:''}).join('')}</ul></article>`}).join('')}</div>
  ${PWA.standalone?backup():''}
@@ -97,23 +118,23 @@ const issue=r=>`https://github.com/${PWA.repo}/issues/new?title=${encodeURICompo
 function backup(){return`<h2>Sauvegarde</h2><p>La progression reste dans cette appli. Exporte-la pour la garder ou la passer d'un appareil à l'autre : l'import fusionne les deux et garde la réponse la plus récente.</p><div class="row"><button class="sec" data-a="export">Exporter</button><label class="sec filebtn">Importer<input type="file" id="imp" accept=".json,application/json"></label><span id="impmsg" role="status"></span></div>${reports.length?`<h2>Questions signalées</h2><ul class="list">${reports.map(r=>`<li>${esc(r.question)}<small>${esc(r.text)}</small><a href="${esc(issue(r))}" target="_blank" rel="noopener">Envoyer sur GitHub</a></li>`).join('')}</ul>`:''}`}
 // Fusion d'une sauvegarde : on ne garde que des entrées bien formées et connues, la plus récente l'emporte.
 function merge(d){let n=0;for(const[id,p]of Object.entries(d?.progress||{})){if(!ATPL.items.has(id)||!p||![p.s,p.t,p.n,p.e].every(Number.isFinite)||p.s<=0||p.t>Date.now()+DAY)continue;if(!P[id]||P[id].t<p.t){P[id]={s:p.s,t:p.t,k:p.k?1:0,n:p.n,e:p.e};n++}}ls.set('progress',P);return n}
-function end(){const l=ses.log,g=l.filter(x=>x[1]).length,bad=[...new Set(l.filter(x=>!x[1]).map(x=>x[0]))];return`<section class="page end"><h1>${l.length?`${g} bonne${g>1?'s':''} réponse${g>1?'s':''} sur ${l.length}`:'Séance arrêtée'}</h1>${bad.length?`<h2>À revoir</h2><ul class="list">${bad.map(id=>{const i=ATPL.items.get(id);return`<li>${esc(i.name)}<small>${esc(sub(i.s).fr)}</small></li>`}).join('')}</ul>`:l.length?'<p>Aucune erreur dans cette séance.</p>':''}<div class="row">${bad.length?'<button class="pri" data-a="redo">Refaire ces questions</button>':''}<button class="${bad.length?'sec':'pri'}" data-a="again">Nouvelle séance</button><button class="txt" data-a="tab" data-v="home">Accueil</button></div></section>`}
+function end(){const l=ses.log,g=l.filter(x=>x[1]).length,bad=[...new Set(l.filter(x=>!x[1]).map(x=>x[0]))];const left=ses.hist.filter(c=>!c.done).length;return`<section class="page end"><h1>${l.length?`${g} bonne${g>1?'s':''} réponse${g>1?'s':''} sur ${l.length}`:'Séance arrêtée'}</h1>${bad.length?`<h2>À revoir</h2><ul class="list">${bad.map(id=>{const i=ATPL.items.get(id);return`<li>${esc(i.name)}<small>${esc(sub(i.s).fr)}</small></li>`}).join('')}</ul>`:l.length?'<p>Aucune erreur dans cette séance.</p>':''}${left?`<p>${left} question${left>1?'s':''} sans réponse, non notée${left>1?'s':''}.</p>`:''}<div class="row">${bad.length?'<button class="pri" data-a="redo">Refaire ces questions</button>':''}<button class="${bad.length?'sec':'pri'}" data-a="again">Nouvelle séance</button><button class="sec" data-a="review">Relire les questions</button><button class="txt" data-a="tab" data-v="home">Accueil</button></div></section>`}
 
 /* ---- Examen blanc ---- */
 const exMin=(s,n)=>Math.round(s.min/s.nq*n);
 function exam(){if(!ex){const s=sub(exCfg.s);return`<section class="page"><h1>Examen blanc</h1><p>Pas de correction avant la fin, au rythme du vrai examen. Il faut 75 % pour réussir.</p><h2>Matière</h2>${chips('exs',S.filter(s=>s.track==='atpl').map(s=>[s.id,s.fr]),exCfg.s)}<h2>Longueur</h2>${chips('exn',[10,20,40].map(n=>[String(n),`${n} questions`,`${exMin(s,n)} min`]),String(exCfg.n))}<button class="pri big" data-a="exgo">Commencer l'examen</button><p class="meta">Le vrai examen compte ${s.nq} questions en ${Math.floor(s.min/60)} h ${String(s.min%60).padStart(2,'0')}.</p></section>`}
- if(ex.end){const g=ex.qs.filter(q=>q.good).length,p=Math.round(g/ex.qs.length*100);return`<section class="page end"><h1>${p} %, ${p>=75?'réussi':'sous les 75 %'}</h1><p>${g} bonne${g>1?'s':''} réponse${g>1?'s':''} sur ${ex.qs.length} en ${esc(sub(ex.s).fr)}.</p><div class="row"><button class="pri" data-a="exnew">Nouvel examen</button></div><h2>Correction</h2>${ex.qs.map((c,i)=>`<details ${c.good?'':'open'}><summary>${i+1}. ${c.good?'Juste':c.a==null?'Sans réponse':'Faux'} : ${esc(ATPL.items.get(c.id).name)}</summary><div class="qa ${c.fig?'has':''}">${figHtml(c,1,c.a)}<div>${ATPL.items.get(c.id).name===c.q?'':`<h3>${md(c.q)}</h3>`}${optsHtml(c,c.a,1)}<p>${md(c.ex)}</p><button class="txt" data-a="report" data-v="${c.id}">Signaler une erreur</button></div></div></details>`).join('')}</section>`}
- const c=ex.qs[ex.i],it=ATPL.items.get(c.id);return`<section class="quiz">${head(it,'Quitter',`${ex.i+1} sur ${ex.qs.length}, <span id="clock"></span>`)}<div class="qa ${c.fig?'has':''}">${figHtml(c,0,c.a)}<div><h2>${md(c.q)}</h2>${optsHtml(c,c.a,0)}${c.tap?`<p class="meta">${c.a?'Position enregistrée. Touche la carte pour la changer.':'Touche la carte pour placer ta position.'}</p>`:''}${'num'in c&&c.a!=null?'<p class="meta">Réponse enregistrée.</p>':''}<div class="row"><button class="sec" data-a="exmove" data-v="-1" ${ex.i?'':'disabled'}>Précédente</button>${ex.i<ex.qs.length-1?'<button class="pri" data-a="exmove" data-v="1">Suivante</button>':'<button class="pri" data-a="exend">Terminer</button>'}</div><div class="nums">${ex.qs.map((q,i)=>`<button data-a="exat" data-v="${i}" class="${i===ex.i?'cur':q.a!=null?'has':''}" aria-label="Question ${i+1}">${i+1}</button>`).join('')}</div></div></div></section>`}
+ if(ex.end){const g=ex.qs.filter(q=>q.good).length,p=Math.round(g/ex.qs.length*100);return`<section class="page end"><h1>${p} %, ${p>=75?'réussi':'sous les 75 %'}</h1><p>${g} bonne${g>1?'s':''} réponse${g>1?'s':''} sur ${ex.qs.length} en ${esc(sub(ex.s).fr)}.</p><div class="row"><button class="pri" data-a="exnew">Nouvel examen</button></div><h2>Correction</h2>${ex.qs.map((c,i)=>`<details ${c.good?'':'open'}><summary>${i+1}. ${c.good?'Juste':c.a==null?'Sans réponse':'Faux'} : ${esc(ATPL.items.get(c.id).name)}</summary><div class="qa ${c.fig?'has':''}">${figHtml(c,1,c.a)}<div>${ATPL.items.get(c.id).name===c.q?'':`<h3>${md(c.q)}</h3>`}${optsHtml(c,c.a,1)}${short(c.ex)}${lesson(c)}<button class="txt" data-a="report" data-v="${c.id}">Signaler une erreur</button></div></div></details>`).join('')}</section>`}
+ const c=ex.qs[ex.i],it=ATPL.items.get(c.id);return`<section class="quiz">${head(it,'Quitter',`${ex.i+1} sur ${ex.qs.length}, <span id="clock"></span>`,ex.i>0,ex.i<ex.qs.length-1)}<div class="qa ${c.fig?'has':''}">${figHtml(c,0,c.a)}<div><h2>${md(c.q)}</h2>${optsHtml(c,c.a,0)}${c.tap?`<p class="meta">${c.a?'Position enregistrée. Touche la carte pour la changer.':'Touche la carte pour placer ta position.'}</p>`:''}${'num'in c&&c.a!=null?'<p class="meta">Réponse enregistrée.</p>':''}<div class="row"><button class="sec" data-a="exmove" data-v="-1" ${ex.i?'':'disabled'}>Précédente</button>${ex.i<ex.qs.length-1?'<button class="pri" data-a="exmove" data-v="1">Suivante</button>':'<button class="pri" data-a="exend">Terminer</button>'}</div><div class="nums">${ex.qs.map((q,i)=>`<button data-a="exat" data-v="${i}" class="${i===ex.i?'cur':q.a!=null?'has':''}" aria-label="Question ${i+1}">${i+1}</button>`).join('')}</div></div></div></section>`}
 function exStart(){const p=shuf(items.filter(i=>i.s===exCfg.s&&i.type!=='card')).slice(0,+exCfg.n);ex={s:exCfg.s,i:0,qs:p.map(i=>build(i.id)),dl:Date.now()+exMin(sub(exCfg.s),p.length)*6e4};saveEx();render()}
 const saveEx=()=>ls.set('exam',ex);
 function exEnd(){if(!ex||ex.end)return;ex.qs.forEach(c=>{const a=c.a;c.good=a!=null&&(c.o||c.letters?a===c.ok:'num'in c?Math.abs(a-c.num)<=c.tol:Math.hypot(a[0]-c.tap[0],a[1]-c.tap[1])<=c.tap[2]);if(a!=null)grade(c.id,c.good?2:0)});ex.end=1;saveEx();if(view==='exam'){render();scrollTo(0,0)}}
 function clock(){if(!ex||ex.end)return;const l=ex.dl-Date.now();if(l<=0)return exEnd();const e=$('#clock');if(e)e.textContent=`${Math.floor(l/6e4)}:${String(Math.floor(l/1e3)%60).padStart(2,'0')}`}
 setInterval(clock,1000);
 
-function render(){main.innerHTML={home,quiz,prog,end,exam}[view]();document.body.dataset.v=view==='exam'&&ex&&!ex.end?'quiz':view;
+function render(){if(view!=='quiz')calm();main.innerHTML={home,quiz,prog,end,exam}[view]();document.body.dataset.v=view==='exam'&&ex&&!ex.end?'quiz':view;
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===(view==='end'||view==='quiz'?'home':view)?'page':'false'));
  main.querySelectorAll('.fig[data-ok]').forEach(f=>f.querySelectorAll('.hot').forEach(h=>h.classList.add(h.dataset.z===f.dataset.ok?'good':'dim')));
- const c=view==='quiz'?ses.cur:view==='exam'&&ex&&!ex.end?ex.qs[ex.i]:null;
+ const c=view==='quiz'?cur():view==='exam'&&ex&&!ex.end?ex.qs[ex.i]:null;
  if(c?.tap&&c.a){const s=main.querySelector('.fig svg');s.insertAdjacentHTML('beforeend',`<circle cx="${c.a[0]}" cy="${c.a[1]}" r="8" fill="${c.done?(c.good?'#1c8c3c':'#d0271d'):'#c2189b'}" stroke="#fff" stroke-width="2.5"/>`)}
  if(view==='exam'&&c?.letters&&c.a)main.querySelector(`.hot[data-z="${c.a}"]`)?.classList.add('good');clock()}
 const give=v=>{if(view==='quiz')return answer(v);const c=ex.qs[ex.i];c.a=v;saveEx();render()};
@@ -121,24 +142,27 @@ const give=v=>{if(view==='quiz')return answer(v);const c=ex.qs[ex.i];c.a=v;saveE
 const tog=(a,v)=>a.includes(v)?a.filter(x=>x!==v):[...a,v];
 const acts={async export(){const f=new File([JSON.stringify({app:'revision-atpl',v:1,date:new Date().toISOString(),progress:P},null,1)],'revision-atpl-sauvegarde.json',{type:'application/json'});try{if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)},tab(v){if(view==='quiz'&&ses)saveSes();view=v;render();scrollTo(0,0)},
  sub(v){cfg.subs=tog(cfg.subs,v)},type(v){cfg.types=tog(cfg.types,v)},ord(v){cfg.ord=v},n(v){cfg.n=+v},
- go(){start({})},resume(){view='quiz';render()},chap(v){const[s,ch]=v.split('|');start({subs:[s],ch,types:Object.keys(TYPES),ord:'mix',n:Math.min(10,items.filter(i=>i.s===s&&i.ch===ch).length)})},
+ go(){start({})},resume(){show()},review(){show()},move(v){move(+v)},peek(){const c=cur();c.peek=c.peek===1?2:1;saveSes();const y=scrollY;render();scrollTo(0,y)},doubt(){guessed(ses.hist[ses.pos-1])},chap(v){const[s,ch]=v.split('|');start({subs:[s],ch,types:Object.keys(TYPES),ord:'mix',n:Math.min(10,items.filter(i=>i.s===s&&i.ch===ch).length)})},
  errs(){const ids=items.filter(i=>P[i.id]&&!P[i.id].k).map(i=>i.id);start({ids,n:0})},redo(){start({ids:[...new Set(ses.log.filter(x=>!x[1]).map(x=>x[0]))],n:0})},again(){start(ses.f.ids?{}:ses.f)},
  stop(){if(view==='exam'){view='home';render()}else if(ses.log.length){done()}else{ses=null;ls.set('session',null);view='home';render()}},
  opt(v){give(+v)},let(v){give(v)},sign(){const i=$('#num');i.value=i.value.startsWith('-')?i.value.slice(1):'-'+i.value;i.focus()},
- show(){ses.cur.shown=1;saveSes();render()},card(v){const c=ses.cur;c.a0=c.a;c.done=1;c.a='card';settle(c,+v)},
- next(){advance()},guess(){guessed()},exs(v){exCfg.s=v},exn(v){exCfg.n=+v},exgo(){exStart()},exmove(v){ex.i+=+v;saveEx();render()},exat(v){ex.i=+v;saveEx();render()},exend(){const m=ex.qs.filter(q=>q.a==null).length;if(m&&!ex.ask){ex.ask=1;const b=$('[data-a=exend]');b.textContent=`Terminer avec ${m} sans réponse`;return}exEnd()},exnew(){ex=null;saveEx();render()},
+ show(){cur().shown=1;saveSes();render()},card(v){const c=cur();c.a0=c.a;c.done=1;c.a='card';settle(c,+v);move(1)},
+ next(){move(1)},guess(){guessed(cur())},exs(v){exCfg.s=v},exn(v){exCfg.n=+v},exgo(){exStart()},exmove(v){move(+v)},exat(v){ex.i=+v;saveEx();render()},exend(){const m=ex.qs.filter(q=>q.a==null).length;if(m&&!ex.ask){ex.ask=1;const b=$('[data-a=exend]');b.textContent=`Terminer avec ${m} sans réponse`;return}exEnd()},exnew(){ex=null;saveEx();render()},
  report(v){rep=v;$('#rq').textContent=ATPL.items.get(v).name;$('#rt').value='';$('#rep').showModal()}};
 let rep=null;
 document.addEventListener('click',e=>{const h=e.target.closest('.live .hot');if(h)return give(h.dataset.z);
- const s=e.target.closest('svg[data-tap]');if(s){const c=view==='quiz'?ses.cur:ex.qs[ex.i];if(c.done)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse());return give([+p.x.toFixed(1),+p.y.toFixed(1)])}
+ const s=e.target.closest('svg[data-tap]');if(s){const c=view==='quiz'?cur():ex.qs[ex.i];if(c.done)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse());return give([+p.x.toFixed(1),+p.y.toFixed(1)])}
  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;acts[a](b.dataset.v);
  if(['sub','type','ord','n'].includes(a)){ls.set('cfg',cfg);const y=scrollY;render();scrollTo(0,y);main.querySelector(`[data-a="${a}"][data-v="${b.dataset.v}"]`)?.focus({preventScroll:true})}else if(a==='exs'||a==='exn')render()});
-document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest?.('.live .hot')){e.preventDefault();give(e.target.closest('.hot').dataset.z)}});
+document.addEventListener('keydown',e=>{
+ // Flèches : question précédente ou suivante, sauf pendant la saisie d'un nombre ou d'un texte.
+ if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey&&!$('#rep').open&&!e.target.value&&(view==='quiz'||view==='exam'&&ex&&!ex.end)){e.preventDefault();return move(e.key==='ArrowLeft'?-1:1)}
+ if((e.key==='Enter'||e.key===' ')&&e.target.closest?.('.live .hot')){e.preventDefault();give(e.target.closest('.hot').dataset.z)}});
 document.addEventListener('submit',e=>{if(e.target.id==='nf'){e.preventDefault();const v=$('#num').value.replace(/[\s\u202f\u00a0]/g,'').replace(',','.').replace('−','-');if(v===''||isNaN(v)){$('#num').focus();return}give(+v)}
  if(e.target.id==='rf'){e.preventDefault();const t=Date.now();reports.push({key:rep+'-'+t,item:rep,question:ATPL.items.get(rep).name,text:$('#rt').value.trim().slice(0,1000),t});ls.set('reports',reports);push();$('#rep').close();const b=main.querySelector(`[data-a=report][data-v="${rep}"]`);if(b){b.textContent='Signalée';b.disabled=true}}});
 document.addEventListener('change',async e=>{if(e.target.id!=='imp'||!e.target.files[0])return;let m;try{const d=JSON.parse(await e.target.files[0].text());if(d?.app!=='revision-atpl')throw 0;const n=merge(d);render();m=n?`${n} exercice${n>1?'s':''} mis à jour.`:'Rien de plus récent dans ce fichier.'}catch{m='Ce fichier n\'est pas une sauvegarde de l\'appli.'}$('#impmsg').textContent=m});
 $('#rc').onclick=()=>$('#rep').close();
 const hot=window.claude?.hot;hot?.snapshot(()=>({v:view,ses,rep:$('#rep').open?[rep,$('#rt').value]:null,num:$('#num')?.value}));
-const boot=d=>{if(d?.v){if(d.ses)ses=d.ses;view=d.v==='quiz'&&!ses?.cur||d.v==='end'&&!ses?'home':d.v}render();if(d?.num&&$('#num'))$('#num').value=d.num;if(d?.rep){acts.report(d.rep[0]);$('#rt').value=d.rep[1]}};
+const boot=d=>{if(d?.v){if(d.ses)ses=fix(d.ses);view=d.v==='quiz'&&!cur()||d.v==='end'&&!ses?'home':d.v}render();if(d?.num&&$('#num'))$('#num').value=d.num;if(d?.rep){acts.report(d.rep[0]);$('#rt').value=d.rep[1]}};
 if(hot?.ready){render();hot.ready(boot)}else boot(hot?.data);
 }

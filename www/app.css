@@ -22,7 +22,7 @@ button:disabled{cursor:default}.pri:disabled,.sec:disabled{opacity:.5}.txt{backg
 nav{position:fixed;inset:auto 0 0;display:flex;justify-content:center;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0);z-index:5}
 nav button{flex:1;max-width:200px;min-height:58px;background:none;border:0;border-top:4px solid transparent;color:var(--mut)}nav [aria-current=page]{color:var(--ink);font-weight:700;border-color:var(--sky)}
 [data-v=quiz] nav{display:none}[data-v=quiz]{padding-bottom:24px}
-.qh{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 16px;padding:6px 0 10px}.qh b{text-align:right}.qh span:last-child{grid-column:1/-1;color:var(--mut);font-size:14px}.qh b span{color:inherit!important;font-size:inherit!important}
+.qh{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:0 16px;padding:6px 0 10px}.qh b{text-align:right}.qh span:last-child{grid-column:1/-1;color:var(--mut);font-size:14px}.qh b span{color:inherit!important;font-size:inherit!important}
 .quiz h2{font-size:20px;margin:0 0 16px}.qa{display:grid;gap:18px;max-width:720px;margin:auto}
 .fig{display:grid;place-items:center}.fig svg{width:100%;height:auto;max-height:46vh;display:block;font-family:B612,Verdana,sans-serif;touch-action:manipulation}.two{display:grid;gap:12px;grid-template-columns:1fr 1fr;align-items:center;width:100%}
 .met{font:17px/1.6 "B612 Mono",monospace;background:#111;color:#7dee95;padding:18px;border-radius:12px;width:100%}.bigcode{font:700 44px "B612 Mono",monospace;background:#111;color:#7dee95;padding:26px;border-radius:12px;width:100%;text-align:center}
@@ -46,7 +46,19 @@ details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointe
 dialog{border:0;border-radius:16px;background:var(--bg);color:var(--ink);width:min(480px,calc(100% - 32px));padding:20px}dialog::backdrop{background:#000a}dialog h2{margin-top:0}textarea{width:100%;border:2px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);font-size:16px}
 .quiz:not(:has(.has)){max-width:752px}
 @media(max-width:759px){.top{height:180px}.gob{position:sticky;bottom:62px;background:var(--bg);padding:10px 0;margin-top:14px}.gob .big{margin:0}}
-body{padding-top:env(safe-area-inset-top,0);padding-left:env(safe-area-inset-left,0);padding-right:env(safe-area-inset-right,0)}
+body{padding-left:env(safe-area-inset-left,0);padding-right:env(safe-area-inset-right,0)}
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}@media(max-width:759px){.gob{bottom:calc(62px + env(safe-area-inset-bottom,0px))}}
 #maj{position:fixed;inset:auto 12px calc(72px + env(safe-area-inset-bottom,0px));z-index:6;max-width:520px;margin:auto;background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between}#maj[hidden],[data-v=quiz] #maj{display:none}#maj p{margin:0}
 a{color:var(--sky)}.filebtn{display:inline-flex;align-items:center;cursor:pointer}.filebtn input{position:absolute;opacity:0;width:1px;height:1px}.filebtn:focus-within{outline:3px solid var(--sky)}
+/* Haut de l'écran : iPadOS floute la zone sous la barre d'état dans une appli installée. */
+:root{--haut:env(safe-area-inset-top,0px)}@media(display-mode:standalone){:root{--haut:calc(max(env(safe-area-inset-top,0px),24px) + 26px)}}
+.quiz{padding-top:calc(4px + var(--haut))}.page{padding-top:calc(28px + var(--haut))}.top{box-sizing:content-box;padding-top:var(--haut)}.top h1{top:calc(20px + var(--haut))}
+.res,.opts,.let,.ans{scroll-margin-top:calc(12px + var(--haut))}
+.lesson{border-top:1px solid var(--line);margin-top:16px;padding-top:4px}.lesson h4{font-size:16px;margin:18px 0 6px}.lesson p,.lesson li{line-height:1.65}.lesson p{margin-bottom:10px}
+.lesson ul{margin:6px 0}.terms li{padding:3px 0 3px 16px;position:relative}.terms li::before{content:"";position:absolute;left:2px;top:14px;width:6px;height:6px;border-radius:50%;background:var(--sky)}.wrong li{padding:9px 0;border-bottom:1px solid var(--line)}.wrong li:last-child{border:0}.wrong small{color:var(--bt);font-weight:700}
+.steps{margin:0 0 10px;padding-left:24px}.steps li{padding:4px 0;line-height:1.7}
+.sch svg{display:block;width:100%;height:auto;max-width:460px;margin:12px auto;font-family:B612,Verdana,sans-serif}
+.foot{position:sticky;bottom:0;background:var(--soft);padding:12px 0 calc(8px + env(safe-area-inset-bottom,0px));margin-bottom:-16px;border-top:1px solid var(--line)}
+.arrs{display:flex;gap:4px}.arr{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:none;color:inherit;display:grid;place-items:center;padding:0}.arr svg{width:22px;height:22px}.arr:disabled{opacity:.3}
+.prevq{margin:0 0 8px;color:var(--mut)}.prevq .txt{margin-left:8px}.flash{font-weight:700;font-size:20px;margin:16px 0}.peek{margin-top:8px}
+.three.foot{background:var(--bg);margin-bottom:0}

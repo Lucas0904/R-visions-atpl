@@ -26,3 +26,10 @@ test('pas de fraction écrite avec une barre oblique',()=>{
  // Autorisés : unités, METAR, vent sous la forme direction / force, noms propres comme VOR/DME.
  for(const it of items)for(let i=0;i<20;i++){const q=it.make();for(const t of[q.q,q.ex])assert.ok(!/\d\s*\/\s*\d/.test(t),`${it.id} : ${t}`)}
 });
+test('chaque exercice a une leçon complète, sans leçon orpheline',()=>{
+ for(const it of items){const l=ATPL.lessons.get(it.id);assert.ok(l,it.id+' sans leçon');assert.ok(l.why.length+l.from.length>0&&l.keep.length,it.id+' leçon incomplète');
+  if(it.type==='qcm')assert.equal(l.x.length,3,it.id+' : une raison par mauvaise réponse');if(l.fig)assert.ok(ATPL.sch[l.fig],it.id+' schéma inconnu');
+  if(it.type==='calc')assert.ok(it.make().ex.includes('\n'),it.id+' calcul sans étapes');
+  for(const t of[...l.why,...l.from,...l.terms,...l.x,...l.keep]){assert.ok(!/[\dA-Za-zφθ)]\s*÷|\d\s+\/\s+\d(?!\d* ?kt)/.test(t),it.id+' : '+t);assert.equal(t.split('[[').length,t.split(']]').length,it.id+' : '+t)}}
+ for(const id of ATPL.lessons.keys())assert.ok(ATPL.items.has(id),'leçon orpheline '+id);
+});
